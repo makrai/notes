@@ -281,7 +281,7 @@ Agency and voice: The semantics of the Semitic templates
         * in general an available reading for reflexive morphology,
           eg in Russian, Armenian, Georgian, and Gilyak,
           alongside the reflexive
-          (cf. Nedyalkov and Silnitsky 1973)
+          (cf Nedyalkov and Silnitsky 1973)
         * (12a–c) illustrate for Hebrew:
           lefényképezkedik, lenyiratkozik, kirugatja magát
       * iterative reading. This reading too is found crosslinguistically
@@ -390,7 +390,194 @@ Agency and voice: The semantics of the Semitic templates
   * A middle verb is derived by combining the root with a middle morpheme
     * prevents the insertion of a new argument (the external argument)
 
-# 3 Semitic morphology 13
+# 3 Semitic morphology 14
+
+* Verb, noun, and adjective stems in Semitic languages are derived from
+  (tri-)consonantal roots by different intercalations, called templates, of CV
+  skeleta, vowel sequences, and affixes
+  * modern accounts (McCarthy 1981; Batel 1989; Aronoff 1994) usually the only
+    common element shared by derivationally related forms.
+* eg the Hebrew words in (19) below share the root [y][l][d] ‘birth’ but no stem
+
+| form          | meaning               |
+| --------------| ----------------------|
+| [y]a[l]a[d]   | to give birth         |
+| [y]i[l]e[d]   | to deliver (of) child |
+| ho[ ][l]i[d]  | to beget              |
+| [y]i[l]o[d]   | newborn               |
+| [y]e[l]e[d]   | child                 |
+| [y]a[l][d]on  | small child           |
+| [y]a[l][d]a   | girl                  |
+| [y]a[l]i[d]   | native                |
+| [ ][l]e[d]a   | birth                 |
+| mo[ ][l]a[d]  | nativity              |
+| [y]a[l][d]ut  | childhood             |
+| [y]e[l]u[d]a  | birth ratio           |
+| mu[ ][l]a[d]  | innate                |
+| me[y]a[l]e[d] | obstetrician          |
+
+* the words in (20) share the root [b][t][x] ‘sure, secure’, but no stem
+
+| form            | meaning                |
+| ----------------| -----------------------|
+| [b]a[t]a[x]     | to trust               |
+| [b]i[t]ea[x]    | to insure              |
+| hi[v][t]ia[x]   | to assure / secure     |
+| ʔi[v][t]ea[x]   | to safeguard           |
+| [b]a[t]ua[x]    | sure / safe            |
+| [b]i[t]ua[x]    | insurance              |
+| [b]i[t]a[x]on   | security               |
+| [b]e[t]a[x]     | surely                 |
+| [b]i[t][x]oni   | pertaining to security |
+| [b][t]i[x]ut    | safety                 |
+| ha[v][t]a[x]a   | assurance              |
+| ʔa[v][t]a[x]a   | security force         |
+| mi[v][t]a[x]im  | confidence             |
+| me[v]u[t]a[x]   | insured                |
+| me[v]a[t]ea[x]  | assurer                |
+| meʔa[v][t]ea[x] | security person        |
+
+* concatenative morphemes include a syllabification and a vowel as well; that
+  * purported examples of “consonantal roots” in Germanic, such as Ullendorff’s
+    (1971) examples sing/sang/sung, give/gave, goose/geese, or Vater/Väter.
+* yet variation in vocalism may indicate variation in meaning even in the
+  Indo-European languages, eg the 
+  * plural meaning associated with umlaut in Germanic goose/geese, Vater/Väter,
+  * temporal meaning associated with ablaut, eg, sing/sang/sung. 
+  * Vennemann (1998) considers ablaut to be a borrowing into Germanic from a
+    Semitic substratum in pre-historic Europe.
+* the Semitic system is that while there are 
+  * scores [lot] of templates which derive nouns from roots, 
+  * the verbal system is extremely limited. Setting aside 
+    * voice variation (which is discussed in sections 6 and 7), 
+      each verb in Hebrew is derived by one of exactly three templates.
+    * These templates, also found in Akkadian, Syriac, and Arabic, are tradi-
+* (a) the simple template, (b) the intensive template, and (c) the causative
+* (Bergsträsser 1983 and Lipinski 1997)
+* the template system is on principle the same in all the Semitic languages,
+  * the actual forms vary from language to language. 
+  * The present study is based on the forms found in Hebrew, shown in (22):
+
+| típus                 | sablon           | eg by ChatGPT  |
+| a. simple template    | [C]a[C]a[C]      | yalad          | ‘to give birth’               |
+| b. intensive template | [C]i[C]([C])e[C] | yilled         | ‘to deliver (of) child’       |
+| c. causative template | hi[C][C]i[C]     | holid          | ‘to beget / cause to be born’ |
+
+* trad view: the choice of template indicates some factor of the meaning 
+  * as suggested by the term eg causative. Yet modern linguists (eg,
+     have noted 
+  * numerous examples where the semantic contribution of the template is
+    unpredictable (eg (35) below), and have concluded that 
+  * (Berman 1978; Batel 1989; Wexler 1990; Arad 1998)
+* we: the sem contrib of the templates is not transparent but it is systematic.
+  * eg the alternations in (23) and (24) below are completely systematic.
+  * (23) exemplifies the causative alternation and (24) the intensive
+  * intensive: it is the second which classifies the event as an action. Again,
+
+| root      | simple verb (unergative) | meaning           | causative verb (transitive) | meaning              |
+|-----------|--------------------------|-------------------|-----------------------------|----------------------|
+| [y][l][k] | [h]a[l]a[x]              | ‘walk’            | ho[ ][l]i[x]                | ‘make walk’          |
+| [r][q][d] | [r]a[q]a[d]              | ‘dance’           | hi[r][q]i[d]                | ‘make dance’         |
+| [ʕ][p]    | [ʕ]a[f]                  | ‘fly’             | he[ ][ʕ]i[f]                | ‘make fly’           |
+| [c][ʕ][d] | [c]a[ʕ]a[d]              | ‘march’           | hi[c][ʕ]i[d]                | ‘make march’         |
+| [z][x][l] | [z]a[x]a[l]              | ‘crawl’           | hi[z][x]i[l]                | ‘make crawl’         |
+| [d][h][r] | [d]a[h]a[r]              | ‘gallop’          | hi[d][h]i[r]                | ‘gallop’             |
+| [n][s][ʕ] | [n]a[s]a[ʕ]              | ‘ride’            | hi[ ][s]ia[ʕ]               | ‘give a ride’        |
+| [ʕ][b][d] | [ʕ]a[v]a[d]              | ‘work’            | he[ʕ]e[v]i[d]               | ‘make work’          |
+| [m][r][d] | [m]a[r]a[d]              | ‘rebel’           | hi[m][r]i[d]                | ‘make rebel’         |
+| [c][h][l] | [c]a[h]a[l]              | ‘be joyous’       | hi[c][h]i[l]                | ‘make joyous’        |
+| [l][n]    | [l]a[n]                  | ‘spend the night’ | he[ ][l]i[n]                | ‘host for the night’ |
+
+| root      | simple verb (unaccusative) | meaning         | causative verb (transitive) | meaning              |
+|-----------|----------------------------|-----------------|-----------------------------|----------------------|
+| [q][p][ʔ] | [q]a[f]a[ ]                | ‘freeze’        | hi[q][p]i[ ]                | ‘freeze’             |
+| [n][m][s] | [n]a[m]a[s]                | ‘melt’          | hi[ ][m]i[s]                | ‘melt’               |
+| [r][t][x] | [r]a[t]a[x]                | ‘boil’          | hi[r][t]ia[x]               | ‘boil’               |
+| [y][r][d] | [y]a[r]a[d]                | ‘lower’         | ho[ ][r]i[d]                | ‘raise’              |
+| [ʕ][l][y] | [ʕ]a[l]a[ ]                | ‘rise’          | he[ʕ]e[l]a[ ]               | ‘raise’              |
+| [y][c][ʔ] | [y]a[c]a[ ]                | ‘go out’        | ho[ ][c]i[ ]                | ‘take out’           |
+| [n][p][l] | [n]a[f]a[l]                | ‘fall’          | hi[ ][p]i[l]                | ‘drop / make fall’   |
+| [p][n][y] | [p]a[n]a[ ]                | ‘turn’          | hi[f][n]a[ ]                | ‘turn’               |
+| [z][z]    | [z]a[z]                    | ‘move’          | he[ ][z]i[z]                | ‘move’               |
+| [n][ʃ][b] | [n]a[ʃ]a[v]                | ‘blow’          | hi[ ][ʃ]i[v]                | ‘blow’               |
+| [m][t]    | [m]e[t]                    | ‘die’           | he[ ][m]i[t]                | ‘kill’               |
+
+* phonological processes apply in stems, for example: 
+  * postvocalic b, p, k typically spirantize to v, f, x respectively; 
+  * postvocalic glides usually delete, and sometimes n does as well; 
+  * glides, pharyngeals, and the glottal stop cause 
+    a lowering of the preceding vowel, or epenthesis of a following e, or, if
+    word final, the epenthesis of a following any vowel but a.
+
+| root      | simple verb (transitive) | meaning         | intensive verb (transitive) | meaning                |
+| ----------| -------------------------| ----------------| ----------------------------| -----------------------|
+| [ʔ][b][r] | [ʔ]a[v]a[r]              | ‘break’         | [ʔ]i[b]e[r]                 | ‘actively break’       |
+| [y][c][r] | [y]a[c]a[r]              | ‘produce’       | [y]i[c]e[r]                 | ‘manufacture’          |
+| [p][t][r] | [p]a[t]a[r]              | ‘excuse’        | [p]i[t]e[r]                 | ‘dismiss / fire’       |
+| [s][r][q] | [s]a[r]a[q]              | ‘comb (area)’   | [s]e[r]e[q]                 | ‘comb (hair)’          |
+| [q][ʔ][r] | [q]a[ʔ]a[r]              | ‘tie’           | [q]i[ʔ]e[r]                 | ‘connect’              |
+| [q][c]    | [q]a[c]a[c]              | ‘cut off’       | [q]i[c]e[c]                 | ‘actively cut off’     |
+| [ʔ][l][x] | [ʔ]a[l]a[x]              | ‘send’          | [ʔ]i[l]ea[x]                | ‘send away’            |
+| [s][p][x] | [s]a[f]a[x]              | ‘add’           | [s]i[p]ea[x]                | ‘annex’                |
+| [x][z][y] | [x]a[z]a[ ]              | ‘witness’       | [x]i[z]a[ ]                 | ‘predict’              |
+| [c][p][y] | [c]a[f]a[ ]              | ‘witness’       | [c]i[p]a[ ]                 | ‘expect’               |
+| [x][b][l] | [x]a[v]a[l]              | ‘hit’           | [x]i[b]e[l]                 | ‘damage’               |
+| [p][g][ʕ] | [p]a[g]a[ʕ]              | ‘hurt’          | [p]i[g]ea[ʕ]                | ‘commit terrorist act’ |
+| [n][g][x] | [n]a[g]a[x]              | ‘hit with head’ | [n]i[g]ea[x]                | ‘ram’                  |
+| [y][ʕ][c] | [y]a[ʕ]a[c]              | ‘give advice’   | [y]e[ʕ]e[c]                 | ‘advise’               |
+
+* causative alternation being familiar from many languages (meaning diffs)
+* The intensive alternation in (24) requires some discussion.  In general, 
+* the causative alternation is a valence-increasing alternation, whereas the
+  intensive alternation is not (though we will later have to return to this)
+* Intensive verbs do 
+  * not add an argument to the simple verb, but they 
+  * add entailments to the effect that the event denoted is an action.
+  * only predicated of entities which are capable of action. Yet 
+  * the relevant notion of action is very weak.
+    * not imply sentience or volition, and therefore not necessarily an animate
+    * also identified by Van Valin and Wilkins (1996) in distin from “effector”
+    * inanimate entities in the universe which exert all kinds of forces: the
+      planets and other bodies exerting gravitation, magnets, narcotic sub-
+      stances, and other natural forces such as wind, fire, water, instruments
+    * ? whether it is the volitional or purposive action that philosophers
+      * presupposes animacy, at the very least, but animacy is not part of
+    * ? lexical entailments which characterize a predicate of action. 
+      * Ross’s (1972) and Dowty’s (1979) explication of the meaning of DO
+    * Causation is explicated by Lewis (1973). Notice that, as explained by
+    * Davidson (1971): action cannot be reduced to causation any more than
+      causation can be reduced to action.
+  * nL many verbs which involve action do presuppose animacy by virtue of their
+    * verbs do not do so for causes.
+    * if a verb requires its subject to be animate, this subject is not a cause
+    * Animacy requirements on subjects ~> action
+    * A simple verb, on the other hand, may describe the same event as an
+      intensive verb, but without ascribing action.
+      Accordingly, a simple verb, but not necessarily an intensive verb, is
+      equally good with an animate and an inanimate subject
+
+* the children/the shaking within the box broke-SIMPL ACC the glasses
+* the children/`*`the shaking within the box broke-INTNS ACC the glasses
+* the director/the state of his health excused-SIMPL ACC Dani from the job
+* the director/`*`the state of his health excused-INTNS ACC Dani from the job (fired)
+* 27. 
+  * Rina broke-SIMPL ACC the arm
+    ‘Rina broke her arm (or some other arm).’
+    Rina broke-INTNS ACC the arm
+    ‘Rina actively broke some arm (maybe her arm).’
+* in English between auxiliary do and the main verb do. Unlike the auxiliary
+  * the main verb do only has an action meaning, as noted by Ross (1972):
+    (28)  a. Rina broke her arm, ad Dina did too. (-nak eltörött a karja)
+          b. Rina broke her arm, and Dina did it too. (eltörte a karját)
+* (29)  A fehérje antitesteket csinált a szervezetben.
+
+* intensionality 21
+* Going back to the issue of how systematic the semantic contribution 23
+* Idiosyncrasy in the form of a single verb is often due to overriding phono-
+  logical considerations dictating its template 24
+* Yet when two or three verbs are derived from the same root, a system- atic
+  contrast does merge, as was illustrated in (23) and (24) above 24
+
 
 # 4 Action and causality as affecting valence 24
 
