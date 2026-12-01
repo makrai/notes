@@ -1171,28 +1171,320 @@ imperfect, these methods for interpretation hypothesis generation and validation
 
 # 3 Applications of mech interpret
 
-* how applications of interpretability methods have made progress
-  * for each goal, discusses the specific axes along which progress is needed
+* for each goal, discusses the specific axes along which progress is needed
+
+* predicting the impact of fundamental science in advance is difficult, 
+* nL having concrete goals in mind during research is usually beneficial. We
+  * monitoring and auditing AI systems more effectively (Section 3.2),
+  * controlling of AI system behavior more precisely (Section 3.2.2),
+  * predicting AI system outcomes more accurately (Section 3.3), 
+  * enhancing AI system capabilities (Section 3.4), and 
+  * extracting knowledge from AI systems (Section 3.5). 
+* We should also anticipate that 
+  MI will uncover “unknown problems” present in systems, revealing that 
+  the true realm of challenges and possibilities is greater than what we
+  currently perceive it to be.
+* axes of methodological advancement lead to varying degrees of progress toward
+  different goals. Before we discuss open questions in its applications, we
 
 ## 3.1 Axes of mech interpret progress 25
 
-## 3.2 ...for potentially unsafe cognition 25
+### Decomposition vs. description of network components: Improvements in network
 
-### 3.2.1 Mechanistic interpretability-based evaluations could help us detect
-unsafe or unethical
+* Decomposition methods vary in their efficacy at carving networks at the joints
+  of their generalization structure, while 
+* description methods can yield descriptions that vary in depth. 
+  * Deeper descriptions of a component are typically more causal or mechanistic,
+  * shallower descriptions may rely more on correlations and 
+    only connect to inputs or outputs without referencing intermediate causes or
+    effects (Figure 6). 
+  * Deeper descriptions thus attempt to 
+    explain more about how the component interacts with other components within
+* Certain goals can be achieved with minimal or no progress in decomposition or
+  description, while others may demand substantial progress.
 
-#### AI cognition 25
+### Extent of network decomposition or description needed: The extent of network
 
-#### Enabling real time monitoring of AI systems for potentially unsafe
-cognition 26
+* Certain goals only require an unders of eg an individual features or a circuit
+* others might require enumerative safety
+  ie enumerating or under~ standing of larger circuits or the entire model
+
+### Extent of task distribution analyzed: The scope of task distribution
+
+* eg monitoring a model for a single kind of behavior 
+  might only require decomposing or understanding the model only 
+  over a narrow task distribution, while others, such as 
+* formal verification, might demand understanding over the entire distr of tasks
+
+### Mechanistic understanding post vs. during training: 
+
+* Understanding the mechanisms of a fixed model might suffice for some goals, hE
+
+## 3.2 .. for .. monitoring and auditing .. for potentially unsafe cognition 25
+
+### 3.2.1 MI-based evals could help us detect unsafe or unethical AI cognit 25
+
+* dangerous behaviors include 
+  * deceiving users (Park+ 2023b; Ward+ 2023; Scheurer+ 2024; Meinke+ 2024) by
+    * intentionally underperforming on evaluations 
+      (“sandbagging”, van der Weij+ (2024)), 
+      Teun van der Weij, Felix Hofstätter, Ollie Jaffe, Samuel F. Brown, FR Ward
+      Ai sandbagging: Language models can strategically underperform on evals,
+      2024. URL https://arxiv.org/abs/ 2406.07358.
+    * leveraging situational awareness (Laine+ 2024); or 
+      Rudolf Laine, Bilal Chughtai, Jan Betley, Kaivalya Hariharan, 
+        Mikita Balesni, Jérémy Scheurer, Marius Hobbhahn, A Meinke, O Evans. 
+      Me, myself, and AI: The situational awareness dataset (SAD) for LLMs
+      NeurIPS Datasets and Benchmarks Track, 2024.  openreview id=UnWhcpIyUC
+    * giving dishonest responses tailored to match the user’s beliefs
+      (“sycophancy”; Sharma+ (2024b)). 
+* Interpretability techniques could be used to 
+  uncover the mechanisms underlying these potentially harmful behaviors and thus
+  help to detect and characterize them. This becomes increasingly important as
+  * training methods incentivize models to feign particular properties for the
+    purpose of passing evaluation.
+* Using interpretability methods to identify internal signs of concern, aka
+  * “white-box” evaluations (Casper+ 2024) or 
+    S Casper, C Ezell, C Siegmann, N Kolt, TL Curtis, B Bucknall, A Haupt,+
+    Black-box access is insufficient for rigorous ai audits
+    FAccT 2024 ACM Conference on Fairness, Accountability, and Transparency,
+  * “understanding-based” evaluations (Hubinger, 2023)) is therefore an
+    important problem. White-box evaluation methods could serve as tools to
+    Evan Hubinger.  
+    Towards understanding-based safety evaluations.  
+    Alignment Forum, March 2023.  alignmentforum.org/posts/uqAdqrvxqGqeBHjTP
+  * biases that arise when models learn to use spurious correlations
+    (Gandelsman+ 2024a; Casper+ 2022a; Abid+ 2022).
+* human judgment might be required to determine which features are ‘supposed’ to
+  be relevant to the task (Marks+ 2024; Kim+ 2018a; Goyal+ 2022).
+* Even shallow, correlation-based descriptions 
+  could signal potentially concerning cognition
+  * distinguish between 
+    features that merely recognize deceptive behavior vs.  
+    mechanisms that cause deceptive behavior may be challenging. However, 
+  * nL a correlation-based method that flags both can facilitate catching the
+    latter.
+  * may not even be necessary to decompose or describe the entire network;
+    * descriptions for 
+      components that are used on concerning subdistributions of model behavior
+      might suffice. For instance, imperfect interpretability methods may help
+* incorporating SDL (Section 2.1.2) into safety cases for advanced AI systems.
+  * By monitoring internal representations, it could aid in detecting potential
+    sabotage or deceptive behavior before deployment (Grosse, 2024).
+* difficulty in validating whether learned features capture all concerning
+  patterns of reasoning reliably.
+* Evaluations for unsafe cognition may be a particularly important use case of
+  the comparative advantages of mechanistic interpretability 
+  * auditing for unsafe cognition, debugging unexpected behavior, and 
+    monitoring systems in deployment.
+
+#### Enabling real time monitoring of AI systems for potentiall unsafe cognit 26
+
+* internals could be used to 
+  * passively monitor the system during deployment, much like content moderation
+  * mech anom detect
+    * flag when a model takes an action for abnormal reasons 
+      even in absence of satisfactory descriptions (Section 2.1.3), 
+      known as mechanistic anomaly detection (Christiano, 2022; Johnston+ 2024),
+      * action may be a sign of suspicious behavior. Mechanistic anomaly
+    * requires progress in decomposition methods (Section 2.1.2) as 
+      it is necessary to be confident about what constitutes an individual
+      mechanism within the network.
+* SDL methods identify active latents, but 
+  not active mechanisms, which are implemented by network parameters. 
+* It may not be necessary to have deep descriptions of the function of
+  individual mechanisms as long as anomalies can be detected.
 
 #### Improving our ability to red-team AI systems and elicit unsafe outputs 26
 
+* interpretability could improve our ability to 
+  conduct adversarial attacks, red-team, or jailbreak AI systems (Casper+ 2024).
+* exhibits failure modes models may display in the wild, when facing
+  adversarial pressure from wide deployment or malicious actors, thereby
+* MI may form a significant element of safety cases (Clymer+ 2024; Balesni+
+  2024a; Grosse, 2024; Goemans+ 2024) for AI systems, by providing assurances
+  of form: We tried hard to red-team the system, yet failed to exhibit
+  concerning behavior despite having more affordances than users may have. One
+* assumption is that developers may have white-box access to models, while
+  users may not. Although many existing 
+* red-teaming methods (Perez+ 2022; Zou+ 2023b) already 
+  * many require gradient access, 
+    we could additionally leverage interpretability insights to accelerate
+* Arditi+ (2024) discovered a universal “refusal direction” in chat-finetuned
+  language models, which is causally important for models engaging in the
+  behavior of refusing harmful requests.
+* Lin+ (2024) 
+  red-teams models by optimizing for inputs that 
+  minimize the projection of the residual stream onto this direction
+* may be more efficient than 
+  optimizing over the whole model, as previous methods did (Zou+ 2023b).
+* attribute model outputs to their corresponding inputs (Section 2.1.3). This
+  could enhance human red-teamers’ ability to find key input features
+  responsible for bad behavior in models, thus speeding up iteration cycles.
+  * possible today with only feature-based understanding, 
+    nL they might improve with more crisp mechanism-based understanding.
+
 ### 3.2.2 Using mech interpret for better control of AI system behavior 27
+
+* Currently, the techniques used for to control the behavior are 
+  * mostly unrelated to interpretability eg Christiano+ (2017); Rafailov+ (2023)
+  * sometimes inspired by it (Rimsky+ (2024), Zou+ (2024), Kirch+ (2024); inter)
+    * interpreting (Lee+ 2025) and improving (Conmy & Nanda, 2024) these control
+      methods, or in developing new ones. In 
+  * this section, we outline interpretability-inspired control methods, and
+    envision future possibilities with further progress in interpretability
+* activation steering (aka activation addition). 
+  * A fixed activation vector, hypothesized to linearly represent a concept, is
+    added to an intermediate activation of a model at inference time (Li+ 2024a;
+    Turner+ 2024; Zou+ 2023a; Rimsky+ 2024). 
+  * Turner+ (2024) introduced activation steering, 
+    directly inspired by the Linear Representation Hypothesis (Section 2.1.2).
+    * This technique results from the hypothesis, and its 
+      success can be thought of as evidence for the hypothesis. 
+    * Moderate success can be achieved in steering using basic decomposition and
+      description methods.
+  * MI decomposition methods enable the steering of models 
+    toward a narrower range of behaviors with fewer side effects 
+    (Chalnev+ 2024)
+  * future: activating entire mechanisms instead of individual features.
+* Machine unlearning was originally defined as the problem of 
+  scrubbing the influence of particular data points on a trained ML model 
+  (Cao & Yang, 2015). 
+  * In the context of modern generative models, machine unlearning is 
+    removing particular undesirable knowledge or capabilities (’unlearning
+    targets’) from models, 
+    while preserving model performance on tasks involving non-targets (Liu+
+    2024a). 
+  * Targets for unlearning that are of particular interest include 
+    sensitive private or copyrighted data, model biases (Liu+ 2024b), and
+    hazardous knowledge that could be misused by malicious actors (Li+ 2024b);
+    * N Li, A Pan, A Gopal, S Yue, D Berrios, A Gatti, J D. Li, A Kathrin,+
+      The wmdp benchmark: Measuring and reducing malicious use with unlearning,
+    * hazardous knowledge eg information regarding the creation of bioweapons. 
+* A better understanding of how knowledge or capabilities are implemented within
+  model internals can help in the development of 
+  * new techniques for machine unlearning (Belrose+ 2023b; Zou+ 2024; Guo+ 2024;
+    Pochinkov & Schoots, 2024; Ashuach+ 2024), as well as to better 
+  * evaluate unlearning efficacy through white-box, non-behavioral, techniques
+    (Lynch+ 2024; Deeb & Roger, 2024; Hong+ 2024). Thus far, 
+* MI methods that modify intermediate activations (but not weights) for unlearn
+  have yet to yield competitive results (Farrell+ 2024).
+* the broader aim of model (knowledge) editing, which seeks to 
+  make precise modifications to a machine learning model, 
+  while minimizing the impact on other knowledge (Wang+ 2024c). By attempting to
+  * Meng+ (2022a) make initial progress toward interpretability-based model
+    editing with their ROME technique. However, 
+  * hE Thibodeau (2022) and Hase+ (2023) highlight flaws in the technique,
+    * M( has not yet found appropriate model components to intervene on (2.1.2)
+* more surgical model editing techniques in the future.
+  * Editing (!= del) presents a greater challenge than deleting them. Meaningful
+  * required: isolating the individual mechanisms that correspond to specific
+    knowledge or capabilities. Progress in mechanistic interpretability may
+  * the structure of knowledge and capabilities in AI models, leading to a
+  * what kinds of model edits possibilities are realistic in future.
+  * Knowledge and capabilities could be part of large mechanisms that overlap
+    with each other, making it challenging to isolate them into discrete
+    components. For mechanistic interpretability to effectively guide editing,
+* how finetuning alters models. This may assist in 
+  * debugging instances in which finetuning leads to undesired and spuri [false]
+    (Casper+ 2023b). Recent work  suggests
+  * existing finetuning methodologies primarily make shallow edits to existing
+    model representations and circuitry (Jain+ 2024; Prakash+ 2024; Lee+ 2025)
+* harmlessness training (which trains models to refuse to answer harmful requs)
+  may be cheaply undone. Empirical evidence supports this claim, both with
+  * further finetuning (Gade+ 2024; Lermen+ 2024), as well as with 
+  * causal interventions on the forward pass (Arditi+ 2024).
+* localizing knowledge and capabilities within models 
+  may improve the sample efficiency of finetuning, 
+  by modifying only relevant parameters (as in, eg Wu+ (2024b)).
+* tools for comparing feature-level differences between models (Lindsey+ 2024)
+  may accelerate our ability to debug finetuning or other control methods
+  (Bricken+ 2024). 
+  T Bricken, S Mishra-Sharma, J Marcus, A Jermyn, C Olah, K Rivoire, T Henighan. 
+  Stage-wise model diffing. 
+  Transformer Circuits, 2024. transformer-circuits.pub/2024/model-diffing
 
 ## 3.3 Using mech interpret for better predictions about AI systems 28
 
+* ... in new scenarios or regimes <~ understanding model internals
+* two kinds of predictions:
+  * Predicting model behavior in novel situations
+  * Predicting capabilities that arise during training or finetuning
+
 ### 3.3.1 Predicting behavior in novel situations 28
+
+* jailbreaking ie a user might bypass existing safeguards 
+  understanding the mechanisms of jailbreaking (Lee+ 2025; Arditi+ 2024) .
+  Similarly, if models have 
+  * It seems to Makrai that, in LLM context, trojan and backdoor are sysnonyms
+    * wiki: In computing, a trojan horse or trojan is 
+      a kind of malware that misleads users as to its true intent 
+      by disguising itself as a normal program.
+    * E Hubinger, C Denison, J Mu, M Lambert, M Tong, M MacDiarmid, T Lanham et al
+      Sleeper agents: Training deceptive llms that persist through safety training
+      arxiv.org/abs/2401.05566.
+  * adversarial examples, or biases, comprehending a
+    model’s internal mechanisms could improve our ability to predict when models
+    will display undesirable behavior, even if these scenarios were not
+    encountered during standard training or behavioral evaluations.
+* Casper+ (2023a) benchmark feature synthesis tools 
+  through their ability to aid developers in identifying trojans, while
+* interpretability assisted in identifying cases of adversarial examples
+  (Gandelsman+ 2024b; Mu & Andreas, 2020; Wang+ 2023; Kissane+ 2024a), and 
+* SDL was used to uncover biases based on spurious correlations 
+  in an LLM-based classifier (Marks+ 2024). Beyond specific failures,
+* signatures in model internals that predict a model’s 
+  * likelihood of hallucinating (Yu+ 2024) or its 
+  * knowledge of particular facts (Gottesman & Geva, 2024). Mechanistic
+* identify when networks have learned ‘shortcuts’ (Geirhos+ 2020) that might
+  lead to generalization failures under distributional shifts, which may result
+  in unexpected and undesirable behavior. Identifying these ‘shortcuts’ in
+  advance may help predict these failures in advance (Lapuschkin+ 2019).
+* future: make a certain type of claim, namely, “there exists no mechanisms that
+  would cause the model to deliberately behave undesirably” (Olah, 2023)
+  Interpretability dreams ~~ An informal note on future goals for MI.
+  Chris Olah.
+  Transformer Circuits, transformer-circuits.pub/2023/interpretability-dreams
+  * For a strong version of this claim, substantial progress in both
+    decomposition and description methods is necessary. However, 
+  * nL weaker versions of the claim, addressing specific undesirable behaviors,
+    might be more feasible with near-term methods. For instance, 
+* enumerative safety
+  * if it is possible to decompose networks and identify all components, 
+    even basic description methods might let us recognize that 
+    there are no mechanisms relating to bioweapons or illicit substances
+    (Elhage+ 2021; Olah, 2023)
+* agentic AI: claims about even more general behavior may be possible.
+* Understanding their values or goals (or, less anthropomorphically, ‘the
+  internal mechanisms that determine their action plans and actions’) should
+  enable us to better predict their behavior across a broad range of contexts
+  (Colognese & Jose, 2023).
+  * Paul Colognese and Arun Jose. 
+    High-level interpretability: detecting an AI’s objectives. 
+    Alignment Forum, September 2023. alignmentforum.org/posts/tFYGdq9ivjA3rdaS2/
+* formal verif
+  * much like safety-critical software applications. Sometimes, such software is
+  * ensuring certain safety-critical aspects of its behavior are guaranteed,
+    since its compliance with specific properties is mathematically proven. 
+  * (Dalrymple+ 2024; Tegmark & Omohundro, 2023; Critch & Krueger, 2020):
+  * mathematically proving that an AI system’s behavior will satisfy a desired
+    property on any input in a given distribution. Formal verification of AI
+  * remains an unresolved issue at present. The level of understanding of AI
+  * well beyond the current capabilities of mechanistic interpretability.
+* nL toy models provide a glimpse into what solving formal verification of AI
+  * prove accuracy bounds on a single-layer transformer trained on a synthetic
+    task, albeit with great difficulty (Gross+ 2024). 
+  * Program synthesis through mechanistic analysis offers an alternative approach
+    by converting simple trained neural networks into more interpretable,
+    controllable, and verifiable programs (Michaud+ 2024).
+    * hE uncertain to what extent computations within real-world neural networks
+      can be reduced to operations that can be cleanly represented in symbolic
+      code, or 
+      what the total length of such code would be
+* Ensuring the safety of agentic systems with formal guarantees is 
+  further complicated by the need to model a system’s interactions in an 
+  arbitrarily complex environment that might not be formalizable 
+  (Seshia+ 2022; Wongpiromsarn+ 2023; Dalrymple+ 2024)
 
 ### 3.3.2 Predicting capabilities that arise during training or finetuning 29
 
