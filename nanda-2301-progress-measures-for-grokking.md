@@ -8,7 +8,7 @@ arXiv:2301.05217 [cs.LG]
 * understanding emergence <~ find continuous
   _progress measures_ that underlie the seemingly discontinuous qualitative
   * we: progress measures can be found via mechanistic interpretability:
-    reverse-engineering learned behaviors into their individual components. As a
+    reverse-engineering learned behaviors into their individual components
 * case study: the recently-discovered phenomenon of
   ``grokking'' exhibited by small transformers trained on modular addition
   * We fully reverse engineer the algorithm learned by these networks, which
@@ -19,7 +19,7 @@ arXiv:2301.05217 [cs.LG]
   * Based on this understanding, we define
     progress measures that allow us to study the dynamics of training and
   * split training into three continuous phases:
-    memorization, circuit formation, and cleanup. Our results show that
-  * grokking, rather than being a sudden shift, arises from the
+    memorization, circuit formation, and cleanup
+  * ie grokking, rather than being a sudden shift, arises from the
     gradual amplification of structured mechanisms encoded in the weights,
     followed by the later removal of memorizing components

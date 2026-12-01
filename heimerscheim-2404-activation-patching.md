@@ -5,11 +5,11 @@ arXiv:2404.15255 [cs.LG]
 
 # Abstract
 
-* Activation patching is a popular mechanistic interpretability technique, but has
+* Activation patching is a popular mechanistic interpretability technique
 * hE many subtleties: how it is applied and how one may interpret the results.
 * We provide a summary of advice and best practices, based on our experience
-  * overview of the different ways to apply activation patching and a discussion
-    on how to interpret the results.
+  * overview of the different ways to apply activation patching and 
+  * a discussion on how to interpret the results.
 * We focus on what evidence patching experiments provide about circuits, and on
   the choice of metric and associated pitfalls.
 
