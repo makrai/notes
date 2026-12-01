@@ -1026,7 +1026,7 @@ two potential solutions that could simplify the validation process:
     * eg attention heads and MLP layers, to be the nodes. However, more recent
     * SDL latents for nodes (Marks+ 2024)
   3. An initial description step:
-    * Identify task-relevant vs. -irrelevant subgraphs. The circuit discovery
+    * Identify task-relevant vs -irrelevant subgraphs. The circuit discovery
     * task-relevant nodes and edges. Typically,
     * causal interventions are used, drawing
       samples from some “clean” and “counterfactual” data sets. Circuit
@@ -1189,7 +1189,7 @@ imperfect, these methods for interpretation hypothesis generation and validation
 
 ## 3.1 Axes of mech interpret progress 25
 
-### Decomposition vs. description of network components: Improvements in network
+### Decomposition vs description of network components: Improvements in network
 
 * Decomposition methods vary in their efficacy at carving networks at the joints
   of their generalization structure, while 
@@ -1216,7 +1216,7 @@ imperfect, these methods for interpretation hypothesis generation and validation
   over a narrow task distribution, while others, such as 
 * formal verification, might demand understanding over the entire distr of tasks
 
-### Mechanistic understanding post vs. during training: 
+### Mechanistic understanding post vs during training: 
 
 * Understanding the mechanisms of a fixed model might suffice for some goals, hE
 
@@ -1260,7 +1260,7 @@ imperfect, these methods for interpretation hypothesis generation and validation
 * Even shallow, correlation-based descriptions 
   could signal potentially concerning cognition
   * distinguish between 
-    features that merely recognize deceptive behavior vs.  
+    features that merely recognize deceptive behavior vs 
     mechanisms that cause deceptive behavior may be challenging. However, 
   * nL a correlation-based method that flags both can facilitate catching the
     latter.
@@ -1420,7 +1420,7 @@ imperfect, these methods for interpretation hypothesis generation and validation
     * wiki: In computing, a trojan horse or trojan is 
       a kind of malware that misleads users as to its true intent 
       by disguising itself as a normal program.
-    * E Hubinger, C Denison, J Mu, M Lambert, M Tong, M MacDiarmid, T Lanham et al
+    * E Hubinger, C Denison, J Mu, M Lambert, M Tong, M MacDiarmid, T Lanham+
       Sleeper agents: Training deceptive llms that persist through safety training
       arxiv.org/abs/2401.05566.
   * adversarial examples, or biases, comprehending a
@@ -1488,7 +1488,93 @@ imperfect, these methods for interpretation hypothesis generation and validation
 
 ### 3.3.2 Predicting capabilities that arise during training or finetuning 29
 
-## 3.4 ...inference, improve training, and make better use of learned mechs 30
+* The most competitive methods of AI development systems result in
+  uninterpretable systems that often fail in ways that surprise their developers
+  (OpenAI+ 2024; Gemini Team+ 2024; Anthropic, 2024). Applying mechanistic
+* new model capabilities can emerge as a function of scale (Wei+ (2022), though
+  also see Schaeffer+ (2023)). 
+  * Jason Wei, Y Tay, R Bommasani, C Raffel, B Zoph, S Borgeaud, D Yogatama, 
+      M Bosma, D Zhou, D Metzler, E H. Chi, T Hashimoto, O Vinyals, P Liang, 
+      J Dean, W Fedus.
+    Emergent abilities of large language models. 
+    Transactions on Machine Learning Research, 2022 openreview id=yzkSU5zdwD.
+  * Rylan Schaeffer, Brando Miranda, and Sanmi Koyejo
+    Are emergent abilities of large language models a mirage? In Thirty-seventh
+    NeurIPS 2023. URL https: //openreview.net/forum?id=ITw9edRDlD.
+* new capabilities may be learned 
+  in a somewhat discrete Michaud+ (2023) or stagewise (Wang+ 2024b) fashion, and
+* in synthetic data settings, the emergence of new capabilities 
+  coincides with abrupt changes in the trajectory of model parameters (Park+ 2024a).
+* correlation between in-context learning capabilities and the emergence of
+  induction heads, an attention-based circuit mechanism (Olsson+ 2022). By
+* long-term hope for mechanistic interpretability research is to 
+  link small-scale mechanistic structure to larger-scale structure, such as the
+  evolving shape of the loss landscape during model scaling (Olah, 2023). To
+* needed: describing the dynamic changes in the mechanistic structure of
+  networks throughout the learning process.
+* link the emergence of capabilities to specific properties of the training data
+  * create data sets that facilitate training models 
+    to demonstrate desirable attributes and predict their behavior. By 
+  * attributing model outputs to specific training examples, influence functions
+    have been applied to LLMs (Koh & Liang, 2017; Grosse+ 2023) to 
+    predict limitations in their generalization abilities, such as a lack of
+    robustness when the order of certain phrases was flipped (Berglund+ 2024).
+* how data set composition shapes the emergence of 
+  in-context and weights-based learning (Reddy, 2024).
+* which model capabilities, that may not be present in a given model, can be
+  “elicited” with sufficiently advanced prompting or finetuning strategies
+  (Greenblatt+ 2024). 
+  * Prakash+ (2024) find evidence that 
+    finetuning improves capabilities primarily by enhancing existing circuits,
+    rather than developing fundamentally new mechanisms
+  * Jain+ (2024) and Lee+ (2025) show that 
+    finetuning can mask capabilities present in a base model in a way that 
+    can easily be reversed via simple changes to the model.
+  * Improved mechanistic understanding of finetuning could help 
+    reveal capabilities obscured in this fashion. Since 
+  * capabilities are behaviors that often span multiple sequential steps, 
+    it may be necessary to have mechanistic interpretability methods that
+    examine mechanisms spanning multiple time steps.
+  * hE, current mechanistic interpretability research is primarily focused on
+    understanding mechanisms involved in predictions at a single time step.
+
+## 3.4 ... improve inference & training, and make better use of learned mechs 30
+
+* from faster inference and better training, to 
+  enhancing and manipulating representations.
+* the internal generation process of AI models, we could accelerate inference.
+  * which parts of the computation could be skipped without changing the output
+    (Voita+ 2019; Din+ 2024; Voita+ 2024; Gromov+ 2024). The
+* the information or functions implemented in a model
+  * more effective distillation methods by recognizing 
+    gaps that should be distilled (Gottesman & Geva, 2024) and discovering 
+  * novel ways to distill them (Zhang+ 2024).
+* training. 
+  * how the model processes specific examples and using this information to
+    influence its predictions (Koh & Liang, 2017; Grosse+ 2023) may inform the
+    selection of better training data to improve the model’s capabilities in
+    desired ways. Moreover, better 
+  * correlating certain drops in training loss with capability gains 
+    (Olsson+ 2022; Wang+ 2024a) or 
+  * identifying a general order in which specific capabilities emerge 
+    (Michaud+ 2023). In addition, identifying 
+  * the contributing components of a given task could help to 
+    devise novel, parameter-efficient training methods.
+* decompose networks into their functional components presents possibilities to
+  build components that lend themselves to learning computational structures
+  that we better understand (Crowson+ 2022; Fu+ 2023).
+* enhance its utility. Intervening in the model’s computation has the potential
+  * remove unwanted bugs in its reasoning abilities, and achieve 
+  * better balance between its knowledge recall process and latent reasoning
+    (Yu+ 2023; Jin+ 2024; Biran+ 2024; Balesni+ 2024b). More broadly,
+* understanding the inner workings of different models could lead to 
+  better recombination of what they have learned, such as 
+  combining model parameters (Wortsman+ 2022) and 
+  transferring representations across models 
+  (Ghandeharioun+ 2025; Csiszárik+ 2021)
+  * Adrián Csiszárik, Péter Kőrösi-Szabó, Ákos K. Matszangosz, G Papp, D Varga. 
+    Similarity and matching of neural network representations
+    NeurIPS 2021. URL https://openreview.net/forum?id=aedFIIRRfXr.
 
 ## 3.5 Using mech interpret for ‘microscope AI’ 31
 
@@ -1545,7 +1631,56 @@ imperfect, these methods for interpretation hypothesis generation and validation
 
 ## 3.6 ... on a broader range of models and model families 31
 
+* The vast majority of mechanistic interpretability research to date has focused
+  on just three model families: 
+  * CNN-based image models (eg Erhan+ (2009); Nguyen+ (2016c); Olah+ (2020b)),
+  * BERT-based text models (eg Devlin (2018); Rogers+ (2020)) and 
+  * GPT-based text models (eg Elhage+ (2021); Wang+ (2023); Nanda+ (2023a)). The
+* future frontier models are expected to be multimodal by default,
+  interpretability researchers may need to expand the range of models and modals
+  * universal approaches that can be applied to all of them.
+* how well interpretability methods apply to architectures beyond those for
+  which they were developed, and whether we can develop techniques that
+  generalize effectively across architectures remain open questions. This is
+* other competitive architectures as alternatives to CNNs and transformers.
+  * diffusion models (Sohl-Dickstein+ 2015; Rombach+ 2022) and 
+  * Vision Transformers (Dosovitskiy+ 2021) for image generation/classification
+  * RWKV (Peng+ 2023) and later 
+    Bo Peng, E Alcaide, Q Anthony, A Albalak, S Arcadinho, S Biderman, H Cao+
+    RWKV: Reinventing RNNs for the transformer era. In Houda Bouamor, J Pino, a
+    EMNLP 2023 aclanthology.org/2023.findings-emnlp.936/.
+  * state space models (SSMs) (Gu & Dao, 2024) for language modeling. Recent
+* certain methods transfer from ...s to SSMs
+  from CNNs to SSMs (Paulo+ 2024), and 
+  from transformers to some SSMs eg 
+  (Meng+ (2022b) vs Sharma+ (2024a)) and
+  (Wang+ (2023) vs Ensign & Garriga-Alonso (2024))
+* related: transferability of conclusions across model families. 
+  * The overwhelming majority of mechanistic interpretability res is on trafoers
+  * not distinguish between observations that are model-spec and general ones
+  * eg, evince [show] or refute the ‘universality hypothesis’, which states 
+    ie that (Li+ 2015; Olah+ 2020b) different neural networks learn similar
+    features and circuits to one another.
+
 ## 3.7 Human computer interaction with model internals 32
+
+* diverse users to intuitively manipulate and interact with them 
+  based on their preferences, greatly broadening their utility. As a starting
+* visualize and interact with internal representations, it would unlock obvious
+  benefits for scientific research.
+* policy-focused AI auditors, as well as end users. Consider an 
+  * auditor 
+    * eg looking for bias or safety issues in a neural net. With a way to 
+    * probe the network directly instead of relying on testing behavior, the
+      auditor can be much more successful in discovering potential low-probability
+      but high-stakes errors.
+  * For end users, transparency into a network facilitates calibration of trust.
+    * a dashboard that can show, in real time, the internal features that
+      influence a chatbot’s answers during a text chat (Chen+ 2024; Zou+
+      2023a; Viégas & Wattenberg, 2023). Such a dashboard might help users 
+    * spot AI errors, or display warnings if safety-relevant features activate.
+* blend direct-manipulation interfaces with text interfaces, providing users
+  * a richer palette of controls (Carter & Nielsen, 2017).
 
 
 # 4 Socio-technical
