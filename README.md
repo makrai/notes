@@ -18,6 +18,7 @@ The main part of the document is in chronological order.
 
 ## Multilinguality and cultures
 
+* [Multilingual benchmarking in the era of frontier LLMs](#Multilingual-benchmarking-in-the-era-of-frontier-LLMs)
 * [Omnilingual MT](#omnilingual-mt-machine-translation-for-1600-languages-0925) Machine Translation for 1,600 Languages
 * [A Research Compass](#a-research-compass-for) for the Acquisition of Thousands of Low-Resource Languages by AI Models
 * [Global PIQA](#global-piqa) Evaluating Commonsense Reasoning Across 100+ Languages and Cultures
@@ -99,6 +100,7 @@ The main part of the document is in chronological order.
 * [Chronoberg](#chronoberg-a-250-year-diachronic-corpus-with-temporal-affective-lexicons): A 250-Year Diachronic Corpus with Temporal Affective Lexicons
 * [One Advisor, Many Faces](#one-advisor-many-faces-how-user-personas-shape-llm-stock-recommendations): How User Personas Shape LLM Stock Recommendations
 * [CAGE](#sponsorship-talk-1500-cage-coherence-aware-graph-encoding-for-rag): Coherence-Aware Graph Encoding for RAG
+* [PolERo: Studying Political Evasion in Romanian](#PolERo:-Studying-Political-Evasion-in-Romanian)
 
 # Sunday, October 25 — Main Conference Day 1
 
@@ -1863,7 +1865,7 @@ Tong Qi, Jingyu Wu, Youbing Yin, Spencer Hong, Daben Liu, Erin Babinsky
 * ie structurally coherent context yields more precise answers
   even when retrieval recall is comparable or lower.
 
-### [Aji] Multilingual benchmarkiin in the era of frontier LLMs
+### [Aji] Multilingual benchmarking in the era of frontier LLMs
 
 Invited talk by Alham Fikri Aji (MBZUAI), 16:00
 
@@ -2156,7 +2158,7 @@ Do the documents induce EM?
 📖 → ?
 → *No, but synthetic pairs built from them do*
 
-#### How Much Sonority Structure Do Phonotactic Language Models Learn from Distribution?
+#### How Much Sonority Structure Do Phonotactic LMs Learn from Distribution?
 
 Jia Can Xu, Mario Giulianelli
 
