@@ -3,14 +3,15 @@
 # Overview
 
 This overview follows an order from linguistics to NLP,
-with a focus on the interpretation of how LLMs work.
+with a focus on understanding how LLMs work 
+(explainable AI, mechanistic interpretation).
 The main part of the document is in chronological order.
 
 ## Linguistics
 
 * [Universal-Guided Grammar Induction](#universal-guided-grammar-induction-1734--37)
 * [The Multilingual FrameNet Corpus](#the-multilingual-framenet-corpus-936)
-* [Translating the Untrans](#translating-the-untrans-an-operationalizable-ontology-for-untranslatability): An Operationalizable Ontology for Untranslatability
+* [Translating the Untranslatable](#an-operationalizable-ontology-for-untranslatability): An Operationalizable Ontology for Untranslatability
 * [Grammatist](#grammatist-at-wmt-2026-general-mt-task) at WMT 2026 General MT Task: with Explicit Linguistic Knowledge
 - [Do Language Models Understand Implicit Logical Meaning? A Case Study of Scope Ambiguity Resolution in Context](#do-language-models-understand-implicit-logical-meaning)
 
@@ -27,6 +28,7 @@ The main part of the document is in chronological order.
 - [Polyglot Teachers](#polyglot-teachers-evaluating-lms-for-multilingual-synthetic-data-generat): Evaluating LMs for Multilingual Synthetic Data Generation
 - [MultiBLiMP 1.0](#multiblimp-10-a-massively-multilingual-benchmark-of-ling-minimal-pairs): A Massively Multilingual Benchmark of Linguistic Minimal Pairs
 - [Harm or Humor](#harm-or-humor-a-multimodal-multilingual-benchmark): A Multimodal, Multilingual Benchmark for Overt and Covert Harmful Humor
+* [The Geometry of Low-Resource Language Representations](The-Geometry-of-Low-Resource-Language-Representations)
 
 ### Tokenization
 
@@ -58,18 +60,21 @@ The main part of the document is in chronological order.
 - [Operationalising the Superficial Alignment Hypothesis](#operationalising-the-superficial-alignment-hypothesis-via-task-complexity)
 - [Automated Attribution Graph Interpretation via Probe Prompting](#automated-attribution-graph-interpretation-via-probe-prompting)
 - [Probing Without Labels: Contrast-only Reproductions of Interpret Results](#probing-without-labels-contrast-only-reproductions-of-interpret-results)
-- [A Circuit for Predicting Hierarchical Structure In-Context in LLMs](#a-circuit-for-predicting-hierarchical-structure-in-context-in-llms)
-- [Belief or Circuitry? Causal Evidence for In-Context Graph Learning](#belief-or-circuitry-causal-evidence-for-in-context-graph-learning)
+- [Cognitively Decoupled Meta-Induction](#cognitively-decoupled-meta-induction-for-out-of-distribution-generalization) for Out-of-Distribution Generalization
 - [Testing the Limits of Truth Directions in LLMs](#testing-the-limits-of-truth-directions-in-llms)
 - [Discovering Interpretable Algorithms by Decompiling Transformers to RASP]()
 - [Probing for Knowledge Attribution in Large Language Models](#probing-for-knowledge-attribution-in-large-language-models)
 - [Data Attribution of Emergent Misalignment with Persona Features](#data-attribution-of-emergent-misalignment-with-persona-features)
 - [Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?](#does-out-of-sight-equal-out-of-mind-in-cot-monitorability)
 - [Decomposing the Attention Write by Source Detects Contextual Hallucinations](#decomposing-the-attention-write-by-source-detects-contextual-hallucinations)
-- [When Context Misleads: Surprisal, Energy and Attention Entropy as Metrics of Coherence Illusions in LLMs](#when-context-misleads-surprisal-energy-and-attention-entropy)
-- [Cognitively Decoupled Meta-Induction](#cognitively-decoupled-meta-induction-for-out-of-distribution-generalization) for Out-of-Distribution Generalization
 - [How Much Sonority Structure Do Phonotactic Language Models Learn from Distribution?](#how-much-sonority-structure-do-phonotactic-language-models-learn-from-distribution)
+
+### In-context learning
+
+- [A Circuit for Predicting Hierarchical Structure In-Context in LLMs](#a-circuit-for-predicting-hierarchical-structure-in-context-in-llms)
+- [Belief or Circuitry? Causal Evidence for In-Context Graph Learning](#belief-or-circuitry-causal-evidence-for-in-context-graph-learning)
 - [Rashid](#rashid-a-cipher-based-framework-for-exploring-in-context-language-learning): A Cipher-Based Framework for Exploring In-Context Language Learning
+- [When Context Misleads: Surprisal, Energy and Attention Entropy as Metrics of Coherence Illusions in LLMs](#when-context-misleads-surprisal-energy-and-attention-entropy)
 
 ### Reasoning
 
@@ -86,7 +91,7 @@ The main part of the document is in chronological order.
 * [Subliminal Clocks](#subliminal-clocks-latent-time-modelling-in-diffusion-language-models): Latent Time Modelling in Diffusion Language Models
 * [Perturbation, Not Provenance](#perturbation-not-provenance-why-activat-steer-not-robust-text-watermark): Why Activation Steering Is Not Robust Text Watermarking
 * [BenchPreS](#benchpres-a-benchmark-for-context-aware-personalized-preference-selectivity): A Benchmark for Context-Aware Personalized Preference Selectivity of Persistent-Memory LLMs
-* [Claim Verification in the Age of Large Language Models](#claim-verification-in-the-age-of-large-language-models-a-survey-959): A Survey
+* [Claim Verification in the Age of LLMs](#claim-verification-in-the-age-of-large-language-models-a-survey-959): A Survey
 * [ZipBench](#zipbench-low-cost-framework-for-compressing-comprehensive-llm-benchmarks): Low-Cost Framework for Compressing Comprehensive LLM Benchmarks
 * [Chronoberg](#chronoberg-a-250-year-diachronic-corpus-with-temporal-affective-lexicons): A 250-Year Diachronic Corpus with Temporal Affective Lexicons
 * [One Advisor, Many Faces](#one-advisor-many-faces-how-user-personas-shape-llm-stock-recommendations): How User Personas Shape LLM Stock Recommendations
@@ -151,12 +156,12 @@ Jieun Kim, Suhyeon Park, Kunhui Lee, Seung-Hoon Na
 [paper](https://openreview.net/forum?id=XgOewsKw4h)
 
 * Kamath+ (2024) primarily evaluates scope sensitivity through output
-* ? whether alternative interpretations are internally repred
+* ? whether alternative interpretations are internally represented
   or merely reflected in shifted token probabilities.
 * We introduce an evidence-first, ambiguity-following diagnostic
   * the surface string is held constant and only
     contextual evidence biases interpretation,
-    ? do transformer language models form distinct internal reprations
+    ? do transformer language models form distinct internal representations
     corresponding to alternative logical readings?
 * To investigate this, we present SCOPEx,
   extending the dataset of Kamath+ (2024) by
@@ -237,7 +242,7 @@ Yuan Gao, Weiwei Sun
     * extended projection,
     * prototype theory of part-of-speech, and
     * the final-over-final constraint
-* resu:
+* results:
   * with a much smaller hypothesis space,
   * superior performance to SOTA neural grammar induction models,
   * more interpretable functional category assignment.
@@ -621,7 +626,7 @@ Clara Meister, S Salhan, A Szablewski, P Lesci, P Buttery, T Pimentel
     * train a multilingual language model from scratch, or to
     * adapt a pretrained model's tokenizer to individual languages
       without changing its vocabulary.
-* Language labels are required to estimate the per-language distributions;
+* training: Lang labels are required to estimate the per-language distributions;
 * at inference, the algorithm selects the highest-probability segmentation
   across languages,
   * ie, it does not need a language label
@@ -824,8 +829,8 @@ Muhammad Dehan Al Kautsar, Fajri Koto
 
 [paper](https://arxiv.org/abs/2510.06128)
 
-* existing methods often limit cross-lingual transfer by mapping semantically
-  equivalent words to different embeddings
+* existing methods often limit cross-lingual transfer by 
+  mapping semantically equivalent words to different embeddings
   * eg 'I eat rice' in English and 'Ina cin shinkafa' in Hausa are
     typically mapped to different indices,
   * low-resource languages: shared representations could offer a great benefit.
@@ -1016,7 +1021,7 @@ Tanja Baeumel, Josef van Genabith, Simon Ostermann
   * no principled account of why.
 * We: framing tokenization as output supervision provides that account.
 
-### Translating the Untrans: An Operationalizable Ontology for Untranslatability
+### An Operationalizable Ontology for Untranslatability
 (12:22)
 
 Jacob Bremerman, Brihi Joshi, Hirona Arai, Xiang Ren, Jonathan May
@@ -1024,7 +1029,7 @@ Jacob Bremerman, Brihi Joshi, Hirona Arai, Xiang Ren, Jonathan May
 [paper](https://arxiv.org/abs/2603.25489)
 
 * Untranslatability,
-  * there are cases where meaning cannot be directly preserved across
+  * there are cases where meaning cannot be directly preserved
     * translation cannot be reduced to one-to-one equivalence
   * well-studied in linguistics but underexplored in NLP
   * MT limitations increasingly concentrate in such cases
@@ -1366,9 +1371,9 @@ Kyle Richardson, C Anderson, P Balakrishnan, T Ban, D Ladia, A Gupta, M Hudspeth
 
 Matt Y. Cheung, Ashok Veeraraghavan, Hanjie Chen, Guha Balakrishnan
 
-* Formalizes the intuitive notion of a clean reasoning prefix and proposes
-* a method for identifying prefixes that are unlikely to contain errors at a
-  specified risk level. Shows
+* Formalizes the intuitive notion of a clean reasoning prefix
+* proposes a method for identifying prefixes that are unlikely to contain errors
+  at a specified risk level
 * improved results in avoiding errors and correcting reasoning traces.
 
 #### When Must Faithful Chain-of-Thought Fail? An Information-Theoretic Bound
@@ -1768,7 +1773,7 @@ Yuxian He
 * We release all logs, prompts, and code
 
 #### Grammatist at WMT 2026 General MT Task:
-An Agentic LLM Framework for Machine Translation
+##### An Agentic LLM Framework for Machine Translation
 ##### with Explicit Linguistic Knowledge
 
 Samuel Frontull, Jean Maillard, Christopher Haberland, Ruth Videsott, S Lusito
