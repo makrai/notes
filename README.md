@@ -68,7 +68,7 @@ The main part of the document is in chronological order.
 * [Discovering Interpretable Algorithms by Decompiling Transformers to RASP]()
 * [Probing for Knowledge Attribution in Large Language Models](#probing-for-knowledge-attribution-in-large-language-models)
 * [Data Attribution of Emergent Misalignment with Persona Features](#data-attribution-of-emergent-misalignment-with-persona-features)
-* [Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?](#does-out-of-sight-equal-out-of-mind-in-cot-monitorability)
+* [Does Out-of-Sight Equal Out-of-Mind in (Latent) CoT Monitorability?](#does-out-of-sight-equal-out-of-mind-in-cot-monitorability)
 * [Decomposing the Attention Write by Source Detects Contextual Hallucinations](#decomposing-the-attention-write-by-source-detects-contextual-hallucinations)
 * [How Much Sonority Structure Do Phonotactic Language Models Learn from Distribution?](#how-much-sonority-structure-do-phonotactic-language-models-learn-from-distribution)
 
@@ -1996,7 +1996,7 @@ The the talk is based on the following paper:
 Tomás Vergara-Browne, Darshan Patil, Ivan Titov, S Reddy, T Pimentel, M Mosbach
 
 * superficial alignment hypothesis (SAH):
-  * LLMs learn most of their knowledge during pre-training, and that
+  * LLMs learn most of their knowledge during pre-training
   * post-training merely surfaces this knowledge.
   * hE SAH lacks a precise definition, which has led to
     * different and seemingly orthogonal arguments supporting it, and
