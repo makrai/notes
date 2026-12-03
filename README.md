@@ -13,68 +13,70 @@ The main part of the document is in chronological order.
 * [The Multilingual FrameNet Corpus](#the-multilingual-framenet-corpus-936)
 * [Translating the Untranslatable](#an-operationalizable-ontology-for-untranslatability): An Operationalizable Ontology for Untranslatability
 * [Grammatist](#grammatist-at-wmt-2026-general-mt-task) at WMT 2026 General MT Task: with Explicit Linguistic Knowledge
-- [Do Language Models Understand Implicit Logical Meaning? A Case Study of Scope Ambiguity Resolution in Context](#do-language-models-understand-implicit-logical-meaning)
+* [Do Language Models Understand Implicit Logical Meaning? A Case Study of Scope Ambiguity Resolution in Context](#do-language-models-understand-implicit-logical-meaning)
+  
 
 ## Multilinguality and cultures
 
-- [Omnilingual MT](#omnilingual-mt-machine-translation-for-1600-languages-0925) Machine Translation for 1,600 Languages
-- [A Research Compass](#a-research-compass-for) for the Acquisition of Thousands of Low-Resource Languages by AI Models
-- [Global PIQA](#global-piqa) Evaluating Commonsense Reasoning Across 100+ Languages and Cultures
-- [Cross-Lingual Transfer of Evil Vectors](#cross-lingual-transfer-of-evil-vectors-is-directionally-asymmetric) Is Directionally Asymmetric
-- [Gold vs Translation](#gold-vs-translation-1627): Are We Measuring Language, Knowledge, or Locality in Translated Benchmarks?
-- [Translation Asymmetry](#translation-asymmetry-in-llms-as-a-data-augmentation-factor) in LLMs as a Data Augmentation Factor
-- [The Interlingua Hypothesis](#the-interlingua-hypothesis)
-- [Donors and Recipients](#donors-and-recipients-on-asymmetric-transfer-across-tasks-and-languages): On Asymmetric Transfer Across Tasks and Languages
-- [Polyglot Teachers](#polyglot-teachers-evaluating-lms-for-multilingual-synthetic-data-generat): Evaluating LMs for Multilingual Synthetic Data Generation
-- [MultiBLiMP 1.0](#multiblimp-10-a-massively-multilingual-benchmark-of-ling-minimal-pairs): A Massively Multilingual Benchmark of Linguistic Minimal Pairs
-- [Harm or Humor](#harm-or-humor-a-multimodal-multilingual-benchmark): A Multimodal, Multilingual Benchmark for Overt and Covert Harmful Humor
+* [Omnilingual MT](#omnilingual-mt-machine-translation-for-1600-languages-0925) Machine Translation for 1,600 Languages
+* [A Research Compass](#a-research-compass-for) for the Acquisition of Thousands of Low-Resource Languages by AI Models
+* [Global PIQA](#global-piqa) Evaluating Commonsense Reasoning Across 100+ Languages and Cultures
+* [Cross-Lingual Transfer of Evil Vectors](#cross-lingual-transfer-of-evil-vectors-is-directionally-asymmetric) Is Directionally Asymmetric
+* [Gold vs Translation](#gold-vs-translation-1627): Are We Measuring Language, Knowledge, or Locality in Translated Benchmarks?
+* [Translation Asymmetry](#translation-asymmetry-in-llms-as-a-data-augmentation-factor) in LLMs as a Data Augmentation Factor
+* [The Interlingua Hypothesis](#the-interlingua-hypothesis)
+* [Donors and Recipients](#donors-and-recipients-on-asymmetric-transfer-across-tasks-and-languages): On Asymmetric Transfer Across Tasks and Languages
+* [Polyglot Teachers](#polyglot-teachers-evaluating-lms-for-multilingual-synthetic-data-generat): Evaluating LMs for Multilingual Synthetic Data Generation
+* [MultiBLiMP 1.0](#multiblimp-10-a-massively-multilingual-benchmark-of-ling-minimal-pairs): A Massively Multilingual Benchmark of Linguistic Minimal Pairs
+* [Harm or Humor](#harm-or-humor-a-multimodal-multilingual-benchmark): A Multimodal, Multilingual Benchmark for Overt and Covert Harmful Humor
 * [The Geometry of Low-Resource Language Representations](#The-Geometry-of-Low-Resource-Language-Representations)
+* [HOMURA ... for Time-Constrained LLM Translation](#HOMURA:-Taming-the-Sand-Glass-for-Time-Constrained-LLM-Translation)
 
 ### Tokenization
 
-- [Parallel Tokenizers](#parallel-tokenizers-rethinking-vocabulary-design): Rethinking Vocabulary Design in Cross-Lingual Transfer of Low-Resource Languages
-- [LangMAP](#langmap-a-language-adaptive-approach-to-tokenization-1717): A Language-Adaptive Approach to Tokenization
-- [When Tokenization is Secretly Output Supervision](#when-tokenization-is-secretly-output-supervision-1134)
+* [Parallel Tokenizers](#parallel-tokenizers-rethinking-vocabulary-design): Rethinking Vocabulary Design in Cross-Lingual Transfer of Low-Resource Languages
+* [LangMAP](#langmap-a-language-adaptive-approach-to-tokenization-1717): A Language-Adaptive Approach to Tokenization
+* [When Tokenization is Secretly Output Supervision](#when-tokenization-is-secretly-output-supervision-1134)
 
 ### Cultural Awareness
 
-- [ScopeBench](#scopebench-evaluating-cultural-norm-scope-awareness-in-llms-1219): Evaluating Cultural Norm Scope Awareness in LLMs
-- [Aligning Cultural Behaviors in Arabic Language Models](#aligning-cultural-behaviors-in-arabic-language-models-via-preferences) via Preferences
-- [CARE](#care-multilingual-human-preference-learning-for-cultural-awareness): Multilingual Human Preference Learning for Cultural Awareness
+* [ScopeBench](#scopebench-evaluating-cultural-norm-scope-awareness-in-llms-1219): Evaluating Cultural Norm Scope Awareness in LLMs
+* [Aligning Cultural Behaviors in Arabic Language Models](#aligning-cultural-behaviors-in-arabic-language-models-via-preferences) via Preferences
+* [CARE](#care-multilingual-human-preference-learning-for-cultural-awareness): Multilingual Human Preference Learning for Cultural Awareness
 
 ### Specific languages
 
-- [IndicParam](#indicparam-benchmark-to-evaluate-llms-on-low-resource-indic-languages) Benchmark to Evaluate LLMs on Low-Resource Indic Languages
-- [NaijaS2ST](#naijas2st-a-multi-accent-benchmark-for-speech-to-speech-translat-nigerian): A Multi-Accent Benchmark for Speech-to-Speech Translation of Nigerian Languages
-- [AfriSUD](#afrisud-a-dependency-treebank-collection-for-eval-models-on-african-langs): A Dependency Treebank Collection for Evaluating Models on African Languages
-- [Impact of Bilingual Corpus on Pretraining LLMs](#impact-of-bilingual-corpus-on-pretraining-llms-an-analysis-for-turkish) An Analysis for Turkish
-- [When Multilingual Embeddings Collapse](#when-multilingual-embeddings-collapse-for-hausa-and-fongbe-mt) for Hausa and Fongbe MT
-- [CoPiT](#copit-cognitive-pivot-translation-for-digraphic-low-resource-mongolian): Cognitive Pivot Translation for Digraphic Low-Resource Mongolian
-- [When Similar Means Different](#when-similar-means-different-evaluating-llms-on-arabic--hebrew-cognates) Evaluating LLMs on Arabic–Hebrew Cognates
-- [ScAndinavian GenerAl embedding model](#scandinavian-general-embedding-model-saga)
-- [Pag-refuse](#pag-refuse-safety-alignment-transfers-unevenly-to-tagalog-and-taglish): Safety Alignment Transfers Unevenly to Tagalog and Taglish
-- [RunyaNER](#best-paper-runyaner-auxiliary-language-selection-for-runyankore-ner): Auxiliary Language Selection for Runyankore NER
+* [IndicParam](#indicparam-benchmark-to-evaluate-llms-on-low-resource-indic-languages) Benchmark to Evaluate LLMs on Low-Resource Indic Languages
+* [NaijaS2ST](#naijas2st-a-multi-accent-benchmark-for-speech-to-speech-translat-nigerian): A Multi-Accent Benchmark for Speech-to-Speech Translation of Nigerian Languages
+* [AfriSUD](#afrisud-a-dependency-treebank-collection-for-eval-models-on-african-langs): A Dependency Treebank Collection for Evaluating Models on African Languages
+* [Impact of Bilingual Corpus on Pretraining LLMs](#impact-of-bilingual-corpus-on-pretraining-llms-an-analysis-for-turkish) An Analysis for Turkish
+* [When Multilingual Embeddings Collapse](#when-multilingual-embeddings-collapse-for-hausa-and-fongbe-mt) for Hausa and Fongbe MT
+* [CoPiT](#copit-cognitive-pivot-translation-for-digraphic-low-resource-mongolian): Cognitive Pivot Translation for Digraphic Low-Resource Mongolian
+* [When Similar Means Different](#when-similar-means-different-evaluating-llms-on-arabic--hebrew-cognates) Evaluating LLMs on Arabic–Hebrew Cognates
+* [ScAndinavian GenerAl embedding model](#scandinavian-general-embedding-model-saga)
+* [Pag-refuse](#pag-refuse-safety-alignment-transfers-unevenly-to-tagalog-and-taglish): Safety Alignment Transfers Unevenly to Tagalog and Taglish
+* [RunyaNER](#best-paper-runyaner-auxiliary-language-selection-for-runyankore-ner): Auxiliary Language Selection for Runyankore NER
 
 ## Interpretation of LLMs
 
-- [Operationalising the Superficial Alignment Hypothesis](#operationalising-the-superficial-alignment-hypothesis-via-task-complexity)
-- [Automated Attribution Graph Interpretation via Probe Prompting](#automated-attribution-graph-interpretation-via-probe-prompting)
-- [Probing Without Labels: Contrast-only Reproductions of Interpret Results](#probing-without-labels-contrast-only-reproductions-of-interpret-results)
-- [Cognitively Decoupled Meta-Induction](#cognitively-decoupled-meta-induction-for-out-of-distribution-generalization) for Out-of-Distribution Generalization
-- [Testing the Limits of Truth Directions in LLMs](#testing-the-limits-of-truth-directions-in-llms)
-- [Discovering Interpretable Algorithms by Decompiling Transformers to RASP]()
-- [Probing for Knowledge Attribution in Large Language Models](#probing-for-knowledge-attribution-in-large-language-models)
-- [Data Attribution of Emergent Misalignment with Persona Features](#data-attribution-of-emergent-misalignment-with-persona-features)
-- [Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?](#does-out-of-sight-equal-out-of-mind-in-cot-monitorability)
-- [Decomposing the Attention Write by Source Detects Contextual Hallucinations](#decomposing-the-attention-write-by-source-detects-contextual-hallucinations)
-- [How Much Sonority Structure Do Phonotactic Language Models Learn from Distribution?](#how-much-sonority-structure-do-phonotactic-language-models-learn-from-distribution)
+* [Operationalising the Superficial Alignment Hypothesis](#operationalising-the-superficial-alignment-hypothesis-via-task-complexity)
+* [Automated Attribution Graph Interpretation via Probe Prompting](#automated-attribution-graph-interpretation-via-probe-prompting)
+* [Probing Without Labels: Contrast-only Reproductions of Interpret Results](#probing-without-labels-contrast-only-reproductions-of-interpret-results)
+* [Cognitively Decoupled Meta-Induction](#cognitively-decoupled-meta-induction-for-out-of-distribution-generalization) for Out-of-Distribution Generalization
+* [Testing the Limits of Truth Directions in LLMs](#testing-the-limits-of-truth-directions-in-llms)
+* [Discovering Interpretable Algorithms by Decompiling Transformers to RASP]()
+* [Probing for Knowledge Attribution in Large Language Models](#probing-for-knowledge-attribution-in-large-language-models)
+* [Data Attribution of Emergent Misalignment with Persona Features](#data-attribution-of-emergent-misalignment-with-persona-features)
+* [Does Out-of-Sight Equal Out-of-Mind in CoT Monitorability?](#does-out-of-sight-equal-out-of-mind-in-cot-monitorability)
+* [Decomposing the Attention Write by Source Detects Contextual Hallucinations](#decomposing-the-attention-write-by-source-detects-contextual-hallucinations)
+* [How Much Sonority Structure Do Phonotactic Language Models Learn from Distribution?](#how-much-sonority-structure-do-phonotactic-language-models-learn-from-distribution)
 
 ### In-context learning
 
-- [A Circuit for Predicting Hierarchical Structure In-Context in LLMs](#a-circuit-for-predicting-hierarchical-structure-in-context-in-llms)
-- [Belief or Circuitry? Causal Evidence for In-Context Graph Learning](#belief-or-circuitry-causal-evidence-for-in-context-graph-learning)
-- [Rashid](#rashid-a-cipher-based-framework-for-exploring-in-context-language-learning): A Cipher-Based Framework for Exploring In-Context Language Learning
-- [When Context Misleads: Surprisal, Energy and Attention Entropy as Metrics of Coherence Illusions in LLMs](#when-context-misleads-surprisal-energy-and-attention-entropy)
+* [A Circuit for Predicting Hierarchical Structure In-Context in LLMs](#a-circuit-for-predicting-hierarchical-structure-in-context-in-llms)
+* [Belief or Circuitry? Causal Evidence for In-Context Graph Learning](#belief-or-circuitry-causal-evidence-for-in-context-graph-learning)
+* [Rashid](#rashid-a-cipher-based-framework-for-exploring-in-context-language-learning): A Cipher-Based Framework for Exploring In-Context Language Learning
+* [When Context Misleads: Surprisal, Energy and Attention Entropy as Metrics of Coherence Illusions in LLMs](#when-context-misleads-surprisal-energy-and-attention-entropy)
 
 ### Reasoning
 
@@ -88,6 +90,7 @@ The main part of the document is in chronological order.
 
 ## NLP Misc
 
+* [Variable-Rank Adaptation:](#Variable-Rank-Adaptation:-A-Comprehensive-Survey-of-Rank-Budgeting-LoRAs) A Comprehensive Survey of Rank Budgeting LoRAs
 * [Subliminal Clocks](#subliminal-clocks-latent-time-modelling-in-diffusion-language-models): Latent Time Modelling in Diffusion Language Models
 * [Perturbation, Not Provenance](#perturbation-not-provenance-why-activat-steer-not-robust-text-watermark): Why Activation Steering Is Not Robust Text Watermarking
 * [BenchPreS](#benchpres-a-benchmark-for-context-aware-personalized-preference-selectivity): A Benchmark for Context-Aware Personalized Preference Selectivity of Persistent-Memory LLMs
@@ -1243,7 +1246,7 @@ them.
 
 Michael Sullivan, Alexander Koller
 
-- a clever vocabulary compression method that
+* a clever vocabulary compression method that
   detects grammar-based token equivalence classes,
   substantially speeding up CFG-constrained decoding with Earley parsing.
   * Makes reliable constrained generation practical
@@ -1253,7 +1256,7 @@ Michael Sullivan, Alexander Koller
 
 Jiamu Zhang, L Zhang, P Lu, Q Zhang, Y Chuang, Z Li, S Xu, V Chaudhary, H Chen
 
-- Proposes a controlled evaluation that
+* Proposes a controlled evaluation that
   holds the surrounding system fixed and
   varies only each method’s structural output.
   * Raises hard questions about evaluation
@@ -1264,7 +1267,7 @@ Jiamu Zhang, L Zhang, P Lu, Q Zhang, Y Chuang, Z Li, S Xu, V Chaudhary, H Chen
 Yuting Ning, Zhehao Zhang, Yash Kumar Lal, Boyu Gou, Junyi Li, Weitong Ruan,
   Chentao Ye, Rahul Gupta, Diyi Yang, Yu Su, Huan Sun
 
-- Presents a timely, well-executed study of skill-based attacks on LLM agents,
+* Presents a timely, well-executed study of skill-based attacks on LLM agents,
   * maliciously written skills can be automatically constructed to compromise
     both commercial and open systems across the skill lifecycle.
   * Highlights urgent, growing security risks in the agent ecosystem.
@@ -1274,7 +1277,7 @@ Yuting Ning, Zhehao Zhang, Yash Kumar Lal, Boyu Gou, Junyi Li, Weitong Ruan,
 
 Yanzhao Zheng, Yuanqiang Yu, T Xu, C Ma, Z Zhang, J Zhu, B Dong, H Zhu, R Huang
 
-- Introduces a clever counterfactual credit-assignment method
+* Introduces a clever counterfactual credit-assignment method
   for on-policy distillation, providing
   * fine-grained supervision for following complex instructions. Demonstrates
   * strong improvements over standard distillation at fixed compute.
@@ -1284,7 +1287,7 @@ Yanzhao Zheng, Yuanqiang Yu, T Xu, C Ma, Z Zhang, J Zhu, B Dong, H Zhu, R Huang
 
 Haiyue Song, Huy Hien Vu, Masao Utiyama
 
-- a novel approach to the important problem of
+* a novel approach to the important problem of
   data mixture optimization for continual pre-training.
   * Instead of exploring different data mixes, it
   * optimizes the merging of model updates from individual datasets,
@@ -1517,12 +1520,12 @@ Multilingual benchmarks tend to be translated from English.
 | MultiIQ | 🪄 Open-ended gen. | ☆☆☆ | 200 | ✅ | ⚙️/👤 | 137 | M |
 
 Jelmagyarázat (az eredeti felirat alapján):
-- Source: 🌐 web, 👤 crowd, 🧑‍🏫 szakértők (experts), ⚙️ gépi generálás.
+* Source: 🌐 web, 👤 crowd, 🧑‍🏫 szakértők (experts), ⚙️ gépi generálás.
   A szögletes zárójel `[ ]` korábbi benchmark kiterjesztését jelöli.
-- Transl.: a promptok fordítása: H = emberi (Human), M = gépi (Machine),
+* Transl.: a promptok fordítása: H = emberi (Human), M = gépi (Machine),
   M+ = gépi, emberi utószerkesztéssel.
-- Judge?: ✅ = LLM-bírálatú benchmark.
-- Rank: népszerűség a modellkiadásokban (0–3 csillag), see Sec B of the paper
+* Judge?: ✅ = LLM-bírálatú benchmark.
+* Rank: népszerűség a modellkiadásokban (0–3 csillag), see Sec B of the paper
 
 ### [Jumelet] Towards Multilingual Linguistic Evaluation at Scale
 
@@ -1591,13 +1594,13 @@ Jaap Jumelet, Leonie Weissweiler, Joakim Nivre, Arianna Bisazza
 * pairs created using a fully automated pipeline,
   leveraging the large-scale Universal Dependencies and UniMorph
 
-- Recently many language-specific benchmarks have been introduced:
+* Recently many language-specific benchmarks have been introduced:
   - Dutch: BLiMP-NL
   - Mandarin Chinese: ZhoBLiMP
   - Russian: RuBLiMP
   - Japanese: JBLiMP
-- All these efforts rely on **linguistic experts** of that language
-- How can we scale linguistic evaluation beyond this?
+* All these efforts rely on **linguistic experts** of that language
+* How can we scale linguistic evaluation beyond this?
 
 ##### Goldfish Monolingual Models (Chang+ 2024)
 
@@ -2020,12 +2023,12 @@ Tomás Vergara-Browne, Darshan Patil, Ivan Titov, S Reddy, T Pimentel, M Mosbach
 </div>
 
 **Supervised fine-tuning (SFT)**
-- Collect solutions from humans or a stronger model
-- Train the model to reproduce them, token by token
+* Collect solutions from humans or a stronger model
+* Train the model to reproduce them, token by token
 
 **Reinforcement fine-tuning (RFT)**
-- The model attempts each problem several times
-- Check the answers; make successful attempts more likely, failed ones less
+* The model attempts each problem several times
+* Check the answers; make successful attempts more likely, failed ones less
 
 This talk: why each may be wrong on its own, the story is complicated,
 why the "material" you work with matters.
@@ -2084,16 +2087,16 @@ Chunting Zhou, Pengfei Liu, Puxin Xu, Srinivasan Iyer, Jiao Sun, Yuning Mao,
 achieves accuracy ≥δ, given a pretrained model θ, `C(T_δ|θ)`
 
 **Three views** correspond to different types of programs
-- **Inference-control view**
+* **Inference-control view**
   - short inference-time descriptions (prompt + script)
-- **Data view**
+* **Data view**
   - compressed training set + learning procedure
-- **Parametric view**
+* **Parametric view**
   - compressed parameter updates
 
-- Each method gives an upper bound on **task complexity**
+* Each method gives an upper bound on **task complexity**
   (= the minimum program length)
-- Different methods give tighter bounds at **different accuracy levels**
+* Different methods give tighter bounds at **different accuracy levels**
 
 (Connected to description length, Rate-Distortion theory, Kolmogorov complexity)
 
@@ -2118,9 +2121,9 @@ LoRA fine-tuning, one epoch
 Qwen2.5, harmful medical SFT
 
 **Why you should care**
-- Alignment across domains correlates → good!
-- One bad environment might misalign your model (eg reward hacking)
-- Understand generalization better
+* Alignment across domains correlates → good!
+* One bad environment might misalign your model (eg reward hacking)
+* Understand generalization better
 
 * Emergent misalignment: [Betley+ 2025](https://arxiv.org/abs/2502.17424)
   * "Emergent Misalignment: Narrow finetuning can produce broadly misaled LLMs"
