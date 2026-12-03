@@ -28,7 +28,7 @@ The main part of the document is in chronological order.
 - [Polyglot Teachers](#polyglot-teachers-evaluating-lms-for-multilingual-synthetic-data-generat): Evaluating LMs for Multilingual Synthetic Data Generation
 - [MultiBLiMP 1.0](#multiblimp-10-a-massively-multilingual-benchmark-of-ling-minimal-pairs): A Massively Multilingual Benchmark of Linguistic Minimal Pairs
 - [Harm or Humor](#harm-or-humor-a-multimodal-multilingual-benchmark): A Multimodal, Multilingual Benchmark for Overt and Covert Harmful Humor
-* [The Geometry of Low-Resource Language Representations](The-Geometry-of-Low-Resource-Language-Representations)
+* [The Geometry of Low-Resource Language Representations](#The-Geometry-of-Low-Resource-Language-Representations)
 
 ### Tokenization
 
