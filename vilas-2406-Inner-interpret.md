@@ -183,53 +183,52 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * Levels of abstraction !=
     * levels of physical organization (ie spatio-temporal scale), nor with the
     * levels of explanation of the multilevel framework
-    * These are orthogonal.  ; see Fig. 1, bottom). That is,
-  * ie complete explanations can be given at levels of abstraction that ignore
-    various details at other levels
+    * These are orthogonal (see Fig. 1, bottom)
+  * ie complete explanations can be given at levels of abstraction that 
+    ignore various details at other levels
   * eg explanations of how LLMs can retrieve facts have been given at the level
     of sub-module operations, without referring to the neurons, layers, and
-    non-linearities composing them (Chughtai+ 2023; Geva+ 2023).  Importantly,
+    non-linearities composing them (Chughtai+ 2023; Geva+ 2023)
   * some levels of abstraction may lead to explanations that are
     more human-intelligible and can be efficiently uncovered across model sizes
 * In practice, abst level chosen not based on mechanistic principles
   but rather arbitrarily (eg based on previous studies),
   without examining their implications
-  * Weak motivations for abstractions may block progress in building a robust
-    understanding of the behavior. For example,
+  * Weak motivations for abstractions may block progress in understanding 
   * eg some search at the level of neurons, based on previous empirical findings
-    (Hernandez+ 2021). However, recent studies suggest that
+    (Hernandez+ 2021)
   * hE relevant features may be encoded in superposition (Elhage+ 2022),
-    * ie abstraction level = ‘directions in activation space’. In addition, it
-  * microscopic levels of abstraction may not be computationally feasible in
-    large models (Adolfi+ 2024; Zou+ 2023)
+  * ie abstraction level = ‘directions in activation space’
+  * microscopic levels of abstraction may not be computationally feasible 
+    in large models (Adolfi+ 2024; Zou+ 2023)
 
 ### 3.1.4 Attempts at choosing better abstractions in Cognitive Neuroscience
 
-Neurobiological processes can also be characterized at different levels of abstr
+* Neurobio processes can also be characterized at different levels of abst
 * the choice is consequential (Barack & Krakauer, 2021)
 * mapping
   * The problem of choosing an appropriate level of abstraction has been
-    discussed in cog neurosci in the context of a mapping problem: to build
+    discussed in cog neurosci in the context of a mapping problem
   * ie the basic parts of neurobiology (eg synapses, neurons, brain regions)
     must be mapped onto the basic operations and representations of human cognit
     (Poeppel, 2016). For this match to succeed,
     the right level of abstr for the basic parts of the brain must be discovered
-* multilevel explanations (Marr & Poggio, 1976, see Section 3.1;):
+* multilevel explanations (Marr & Poggio, 1976, see Section 3.1;)
   * the level of primitive operations and representations =
-    depicting the set of cognitive ‘parts’, while
+    depicting the set of cognitive ‘parts’
   * the implementation level encodes the set of neurobiological components
     (Poeppel, 2016)
   * The selection of primitive candidates is motivated by theories of
-    cognitive functions that have been formally and empirically validated. But
-  * choice also constrained by the type of operations that can be implemented in
-    the brain
+    cognitive functions that have been formally and empirically validated
+  * choice also constrained by 
+    the type of operations that can be implemented in the brain
   * The reverse is also true:
     the decomposition into neural components at the implementation level is
     constrained by the list of plausible primitives
-    Therefore, the choice of abstraction
-    both at the level of primitives and at the implementation level
-    can be guided by the quality of
-    the match it affords between neural and cognitive ‘parts’. For instance,
+    * Therefore, the choice of abstraction
+      both at the level of primitives and at the implementation level
+      can be guided by the quality of
+      the match it affords between neural and cognitive ‘parts’
   * eg segmentation operations were long hypothesized as
     computational primitives of speech recognition
     * To understand their implementation in the brain,
@@ -238,24 +237,23 @@ Neurobiological processes can also be characterized at different levels of abstr
       to focus instead on the level of oscillations of neuronal ensembles
       (Giraud & Poeppel, 2012; Poeppel & Assaneo, 2020)
     * This abstraction has led to productive research programs
-* Comparably, in Inner Interpretability, some recent approaches have
-  proposed to adjust the level of abstraction
+* in Inner Interpretability, recent approaches adjust the level of abstraction
   of high-level theories (eg of the variables in causal models)
   to better align with empirical data (Geiger+ 2023)
   * More work is needed to also guide this abstraction at the implementat level
 
 ## 3.3. Issues with bottom-up versus top-down approaches
 
-### Overoptimistic bottom-up approaches in Inner Interpretability. A frequent
+### Overoptimistic bottom-up approaches in Inner Interpretability
 
 * top-down: mapping pre-defined and human-interpretable representations and
   operations to model components (Kim+ 2018; Meng+ 2022; Mu & Andreas, 2020)
   * can be misleading when assumptions are not well-tested (Bolukbasi+ 2021),
-    since alternative mechanisms may lead to the same empirical observation. As
-* a bottom-up approach named mechanistic interpretability was introduced to
-  * The term mechanistic interpretability may cause confusion, as both top-down
-    and bottom-up research study mechanisms
-  * ie “without a priori theories” (Olah, 2023). They propose to
+    since alternative mechanisms may lead to the same empirical observation
+* a bottom-up approach named _mechanistic interpretability_ was introduced
+  * The term _mechanistic interpretability_ may cause confusion, as 
+    both top-down and bottom-up research study mechanisms
+  * ie “without a priori theories” (Olah, 2023)
   * decompose the network into the smallest elements possible,
     thoroughly investigate their functions and interactions
     by observing, perturbing, and describing them, and
@@ -264,29 +262,28 @@ Neurobiological processes can also be characterized at different levels of abstr
     (Olah, 2023; Olsson+ 2022)
 * hE, bottom-up approaches are not free of assumptions and,
   if left unexamined, these
-  can lead to roadblocks, false understanding, and non-generalizable claims. On
+  can lead to roadblocks, false understanding, and non-generalizable claims
   * a choice is being made regarding
     which neural component to analyze, at which level of abstraction,
-    what conditions to perturb, which behaviors to analyze as responses, etc. In
+    what conditions to perturb, which behaviors to analyze as responses, etc
   * heavily relies on the interpretations made by a human observer
 * Automatic interpretability methods are not free of these assumptions either
-  The neurons-versus-directions example (3.2.1) illustrates the assumed levels
-  of abstraction in automatic discovery methods
-* inferences that do not scale up to the capacities and models of interest that
+  * The neurons-versus-directions example (3.2.1) illustrates 
+    the assumed levels of abstraction in automatic discovery methods
+* inferences that do not scale up to the capacities and models of interest
   * vast space of research strategies without a priori theories,
   ~> bottom-up studies start by tackling small problems in small networks
-  that are easily interpretable with available tools. However,
-  * hE the ultimate goals of understanding are related to the more complex
-    capacities of large AI systems
+    that are easily interpretable with available tools
+  * hE the ultimate goals of understanding are related to the more complex syss
   * Most work assumes, without guarantees, that these research strategies will
-    eventually scale beyond toy problems and models
+    scale beyond toy problems and models
 
 ### Methodology-aware approaches in Cognitive Neuroscience
 
 * Whether top-down or bottom-up approaches are more effective in mech explan
-  discussed in Cognitive Neuroscience since its origins (see appendix Fig.  3)
-  * Top-down approaches start by defining and decomposing the behavior of
-    interest computationally
+  * discussed in Cognitive Neuroscience since its origins (see appendix Fig 3)
+  * Top-down approaches start by
+    defining and decomposing the behavior of interest computationally
   * Algorithmic candidates for these computations can then be linked to neural
     processes (Krakauer+ 2017; Egan, 2018),
   * Bottom-up approaches
@@ -295,37 +292,38 @@ Neurobiological processes can also be characterized at different levels of abstr
     (Buzsáki, 2020; Churchland & Sejnowski, 1999)
     * they were advanced in response to fears of being misled by inaccurat theos
 * Radical bottom-up approaches have highlighted the benefits of carrying out
-  comprehensive brain mapping efforts at the finest levels of detail (
-  * Sporns+ 2005 building the Human Connectome
+  comprehensive brain mapping efforts at the finest levels of detail
+  * Sporns+ (2005) building the Human Connectome
   * expected to turn low-level descriptions of the brain
-    into high-level explanations of cognitive abilities. The idea was that
-  * looking for regularities at the level of neural ‘stuff’ would eventually
-    reveal their underlying mechanistic organization. However, these approaches
+    into high-level explanations of cognitive abilities
+  * idea: looking for regularities at the level of neural ‘stuff’ would
+    reveal their underlying mechanistic organization
   * hE “overpromised and underdelivered” (Gomez-Marin, 2021)
-* two reasons for this failure. First,
-  * there is rarely a one-to-one mapping between neural parts (e.g. circuits)
+* two reasons for this failure
+  * there is rarely a one-to-one mapping between neural parts (eg circuits)
     and the algorithmic or functional descriptions of the cognitive capacities
-    they implement (Gunaratne+ 2017). Second,
-  * bottom-up approaches are not free of assumptions. These are needed to
-    narrow down vast search spaces that cannot be explored exhaustively
+    they implement (Gunaratne+ 2017)
+  * bottom-up approaches are not free of assumptions
+    * assumptions are needed to narrow down vast search spaces 
+      that cannot be explored exhaustively
     * The selection of neural parts and processes for investigation is
       necessarily based on such preconceptions
-      Candidate cognitive operations and representations are also selected for
-      exploration based on explicit or implicit assumptions
-* Cognitive Neuroscience has learned this lesson the hard way. Various
-  * radical top-down and bottom-up approaches (Buzsáki, 2020; Krakauer+ 2017;
-    Niv, 2021) and
+    * Candidate cognitive operations and representations are also selected 
+      based on explicit or implicit assumptions
+* Cognitive Neuroscience has learned this lesson the hard way
+  * radical top-down and bottom-up approaches 
+    (Buzsáki, 2020; Krakauer+ 2017; Niv, 2021)
   * many of the promises have been overstated on both sides (Gomez-Marin, 2021)
-  * now clear that the simultaneous execution of combined approaches is
-    necessary to discover their invariants and reach useful mechanistic
-    explanations (Poeppel & Adolfi, 2020). This more pluralistic process
-  * takes advantage of the mutual constraints between implementation and other
-    levels of explanation (see Fig. 1, right) to arrive at consistent
-    mechanistic theories. In addition,
+  * now clear that the simultaneous execution of combined approaches is necess,
+    to discover their invariants and reach useful mechanistic explanations
+    (Poeppel & Adolfi, 2020)
+  * takes advantage of the 
+    mutual constraints between implementation and other levels of explanation
+    (Fig 1, right) to arrive at consistent mechanistic theories
   * to reduce the impact of incorrect assumptions and theories,
     a variety of methodological strategies have been proposed
-    to rigorously test the validity of these conjectures. We will discuss
-  * how to apply these to the field of Inner Interpretability in the next sec
+    to rigorously test the validity of these conjectures
+  * how to apply these to the field of Inner Interpretability: the next section
 
 # 4 how to apply the lessons from cog neurosci to inner interpretabilt
 
@@ -364,21 +362,21 @@ Neurobiological processes can also be characterized at different levels of abstr
 
 Previous work has already emphasized the need for rigorous hypothesis-testing procedures in interpretability research (Leavitt & Morcos, 2020; Räuker et al., 2023). While an increasing number of studies are adopting these practices, there is ample room for improving how hypotheses are derived and empirically tested when evaluating mechanistic proposals. To begin with, candidate hypotheses should be tightly linked to mechanistic conjectures. Continuing with the factual recall example, one possible hypothesis could be: “extraction of subject attributes is conducted in subject tokens via key-value memory pair systems implemented by mid-layer MLP modules”. This only tackles one element of the mechanism but in a realistic experiment, hypotheses should be made about all components of the proposal.
 
-Concrete and falsifiable empirical predictions are derived from mechanistic hypotheses. In the factual recall example, the following empirical predictions could be made: “one or more vectors in the first MLP parameter matrix will encode values that highly activate with subject tokens. The corresponding vectors of the second MLP matrix will produce distributional updates that promote attributes related to the subject.” Empirical predictions should differ from those of a reasonable baseline condition. For instance, they should minimally differ from those made about untrained models. Similarly, it is important to assess whether any other plausible mechanism could produce the same empirical predictions and to compare candidates. Competing mechanistic proposals should have true potential for explaining the capacity (Wilson & Collins, 2019; see e.g., Zhong et al., 2023).
+Concrete and falsifiable empirical predictions are derived from mechanistic hypotheses. In the factual recall example, the following empirical predictions could be made: “one or more vectors in the first MLP parameter matrix will encode values that highly activate with subject tokens. The corresponding vectors of the second MLP matrix will produce distributional updates that promote attributes related to the subject.” Empirical predictions should differ from those of a reasonable baseline condition. For instance, they should minimally differ from those made about untrained models. Similarly, it is important to assess whether any other plausible mechanism could produce the same empirical predictions and to compare candidates. Competing mechanistic proposals should have true potential for explaining the capacity (Wilson & Collins, 2019; see eg Zhong et al., 2023).
 
 Hypotheses can be evaluated using severe tests (Mayo, 2018), which have been recently introduced to the field of Cognitive Neuroscience to better evaluate how empirical practices and findings contribute to the assessment of models of human cognition (Aktunç, 2014; Bowers et al., 2023). Concretely, empirical observations and the methods used to evaluate them should have a high probability of falsifying a mechanistic proposal if it is incorrect. Severe tests can be extended to the field of AI (Bowers et al., 2023). Inner interpretability researchers should ask themselves: if the hypothesized mechanism is absent, how likely is the method to reveal its absence? Severe tests require work examining the adequacy of the methods themselves, for instance, by exploring whether they can falsify mechanistic hypotheses about a system whose design principles are known.
 
 ## 4.3 Designing experiments
 
-Insights about the adequacy of mechanistic proposals can be gained by investigating input conditions that modulate the behavior of the model (Craver, 2006). Certain environmental conditions can precipitate the occurrence of a behavior, inhibit it (Hardcastle & Hardcastle, 2015, e.g., failure modes, see), or modulate it. Experiments can mimic these conditions and evaluate whether hypothesized mechanisms effectively account for the modulation of the model’s capabilities. Failure to provide adequate explanations and predictions suggests missing or erroneous elements in mechanistic proposals. As an example, models may fail to retrieve a fact because it was not available in the training set and thus not learned, or because the prompt was constructed in a way that led to failures in outputting the information (Jiang et al., 2020). Presumably, the mechanisms behind these failures are different, and mechanistic proposals should be able to differentiate them.
+Insights about the adequacy of mechanistic proposals can be gained by investigating input conditions that modulate the behavior of the model (Craver, 2006). Certain environmental conditions can precipitate the occurrence of a behavior, inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or modulate it. Experiments can mimic these conditions and evaluate whether hypothesized mechanisms effectively account for the modulation of the model’s capabilities. Failure to provide adequate explanations and predictions suggests missing or erroneous elements in mechanistic proposals. As an example, models may fail to retrieve a fact because it was not available in the training set and thus not learned, or because the prompt was constructed in a way that led to failures in outputting the information (Jiang et al., 2020). Presumably, the mechanisms behind these failures are different, and mechanistic proposals should be able to differentiate them.
 
 In addition to exploring these controlled experimental conditions, mechanisms should also be able to explain behavior under naturalistic conditions. For example, during model deployment, the way users construct prompts to extract factual information is more variable than those of controlled experiments. To be useful for the broader goals of AI, studies should ideally demonstrate that they can explain the manifestation of the capacity in these naturalistic settings.
 
 ## 4.4 Testing invariances
 
-Multilevel explanations are often expected to generalize across conditions. Some of these conditions are explicit in the computational description. For instance, mechanisms are expected to remain invariant across input subdomains. In the factual recall case, the capacity could in principle be investigated separately for various fact subdomains (e.g., geography, politics, literature). However, the focus is to be kept on discovering the invariants, since these capacities are hypothesized to be manifestations of a more general capability of the system.
+Multilevel explanations are often expected to generalize across conditions. Some of these conditions are explicit in the computational description. For instance, mechanisms are expected to remain invariant across input subdomains. In the factual recall case, the capacity could in principle be investigated separately for various fact subdomains (eg geography, politics, literature). However, the focus is to be kept on discovering the invariants, since these capacities are hypothesized to be manifestations of a more general capability of the system.
 
-Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (e.g. GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong et al., 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009, viz.).
+Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong et al., 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009, viz.).
 
 ## 4.5 Refining mechanistic proposals and conceptual frameworks
 
