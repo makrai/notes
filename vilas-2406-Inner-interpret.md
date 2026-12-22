@@ -3,46 +3,45 @@ Position: An Inner Interpretability Framework for AI
 Martina G. Vilas, Federico Adolfi, David Poeppel, Gemma Roig
 ICML 2024 arXiv:2406.01352 [cs.AI]
 
-* Inner Interpretability is a promising emerging field
-  tasked with uncovering the inner mechanisms of AI systems, though
-  * hE how to develop these mechanistic theories is still much debated.
-  * issues that question its usefulness to advance the broader goals of AI.
-  * similar issues have been grappled with [bírkóztak] in Cognitive Neurosci.
-  * we draw the relevant connections and highlight lessons that can be
-  * we propose a general conceptual framework and give
-  + concrete methodological strategies (eg multilevel conceptual frameworks)
-    for building mechanistic explanations in AI inner interpretability research.
+* Inner Interpretability: uncovering the inner mechanisms of AI systems
+* hE how to develop these mechanistic theories is still much debated
+* issues that question its usefulness to advance the broader goals of AI
+* similar issues have been grappled with [bírkóztak meg] in Cognitive Neurosci
+* we draw the relevant connections and highlight lessons
+* we propose a general conceptual framework
++ concrete methodological strategies (eg multilevel conceptual frameworks)
+  for building mechanistic explanations in AI inner interpretability research
 
 # 1. Introduction
 
 * Inner Interpretability is an emerging subfield of Artificial Intelligence
   * Interpreting the internal mechanisms of these models in human-understandable
-  * great interest for scientific, engineering, and safety (Räuker+ 2023)
-* hE missing a conceptual framework that guides the development and analysis of
+  * great interest for science, engineering, and safety (Räuker+ 2023)
+* hE missing a conceptual framework that guides the development and analysis
   * proposals have been made on how to
     quantify the alignment of human-intelligible high-level theories
     with the internal operations of neural networks
     (eg causal abstraction approaches, see Geiger+ 2023),
   * a more general framework for developing, discussing, analyzing, and
-    refining these high-level mechanistic explanations is still needed.
+    refining these high-level mechanistic explanations is still needed
   * The lack of such a conceptual framework has made this subfield vulnerable to
-    critiques that question its usefulness to advance the broader goals of AI.
+    critiques that question its usefulness to advance the broader goals of AI
 * similar issues to cog neurosci
-  * a field that has extensively dealt with the same issues
-  * see Lindsay & Bau, 2023, for more general links). In this
-* we, a position paper, explain the connections between issues
-  in AI Inner Interpretability and those in Cognitive Neuroscience, and we
-  * we can take advantage of these links to derive lessons and concrete
-    conceptual and methodological strategies to interpret AI systems mechanistcl
+  * cog neurosci has extensively dealt with the same issues
+  * see Lindsay & Bau, 2023, for more general links
+* we, a position paper, explain the connections between 
+  issues in AI Inner Interpretability and those in Cognitive Neuroscience
+  * we can take advantage of these links to derive lessons and 
+    concrete conceptual and methodological strategies to interpret AI systems
 
-# 2 Inner Interpretability and current critiques directed at it.
+# 2 Inner Interpretability and current critiques directed at it
 
 * understand the internal structural components, operations, and reprs of DNNs
-  * name: inner interpretability (for a review see Räuker+ 2023).
+  * name: inner interpretability (for a review see Räuker+ 2023)
   * A significant amount of work in this field is concerned with explaining
-    how the inner mechanisms of these models give rise to their capabilities 1 .
-  * This differs from other lines of interpretability research where the
-    behavior of the model is attributed to specific properties of
+    how the inner mechanisms of these models give rise to their capabilities
+  * differs from other lines of interpretability research where 
+    the behavior of the model is attributed to specific properties of
     the input or the training dataset (Bommasani+ 2021)
 * eg characterize the model
   * components (eg Elhage+ 2021; Geva+ 2021; McDougall+ 2023; Olsson+ 2022)
@@ -51,104 +50,101 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * activation sub-spaces (eg Burns+ 2022),
   * circuits (eg Conmy+ 2023; Lepori+ 2023), and
   * internal representations (eg Belrose+ 2023; Hernandez+ 2023) that have a
-    causal effect on the output of the model.
-* motivated,
-  * safety and transparency in AI (Casper+ 2024). Mechanistic
-    explanations may, for example, improve the
-    * predictability of model behavior (Bommasani+ 2021), and enable
+    causal effect on the output of the model
+* motivated
+  * safety and transparency in AI (Casper+ 2024)
+    * predictability of model behavior (Bommasani+ 2021)
     * editing out harmful or incorrect representations and steer decisions
-      (Hernandez+ 2023). On the other hand, the field could help improve aspects
-  * performance. For instance, mechanistic discoveries can lead to
-    * efficiency improvements (Zhang+ 2023), or the development of better
-    * architectures (eg Akyürek+ 2024).
-* hE Recent critiques of the field, however, paint a more pessimistic picture.
-  * ? current methodological strategies will lead to any meaningful insights.
+      (Hernandez+ 2023)
+  * performance
+    * efficiency improvements (Zhang+ 2023)
+    * architectures (eg Akyürek+ 2024)
+* hE Recent critiques of the field paint a more pessimistic picture
+  * ? current methodological strategies will lead to any meaningful insights
   * research practices in use are likely to lead to a false sense of understand,
-    which results in misleading or contradictory claims (Räuker+ 2023). It
-  * weak generalization to real-world problems or models (Doshi-Velez & Kim,
-    2017; Räuker+ 2023). More importantly, there seems to be a
-  * lack of clarity regarding the overarching questions of the field (Krishnan,
-    2020), and what it means to mechanistically understand a model.
-  * heightened risk of letting the choice of research questions be guided by the
-    availability of technology and heuristics
+    which results in misleading or contradictory claims (Räuker+ 2023)
+  * weak generalization to real-world problems or models 
+    (Doshi-Velez & Kim, 2017; Räuker+ 2023)
+  * what it means to mechanistically understand a model (Krishnan, 2020)
+    * lack of clarity regarding the overarching questions of the field
+  * research guided by the availability of technology and heuristics 
     (ie, a hardware-software lottery; Hooker, 2021)
 * The outlined issues seem to arise from a lack of consensus on how to
   * build mechanistic explanations, and how to
-  * evaluate and compare them through a common conceptual framework. The field
-  * need of an analysis of its research practices and a general framework to
-* we: these tools can be adapted from the Cognitive Neuroscience field. The
-  * cog neurosci has confronted many of the issues that give rise to the
-  * cog neurosci has developed conceptual frameworks and methodological strategs
+  * evaluate and compare them through a common conceptual framework
+  * need of an analysis of its research practices and a general framework
+* we: these tools can be adapted from cog neurosci. Cog neurosci has
+  * confronted many of the issues and
+  * developed conceptual frameworks and methodological strategies
 
 # 3 The issues, the parallels with cog neurosci, and how these have been tackled
 
 * Cognitive Neuroscience and AI Inner Interpretability share similar
   goals, concepts, and methodology. Both fields
-  * aim to uncover the mechanisms giving rise to the behavior of complex syss.
+  * aim to uncover the mechanisms giving rise to the behavior of complex syss
   * what capacities these systems possess, how they are implemented, and
-    how they can be described in a human-understandable way.
+    how they can be described in a human-understandable way
 * The difference between the two fields lies at the implementation level
-  * Cognitive Neuroscience must grapple with opaque biological substrates (eg)
-  * Inner Interpretability deals with the more accessible virtual substrate of
+  * Cognitive Neuroscience must grapple with opaque biological substrates
+  * Inner Interpretability deals with a more accessible virtual substrate
 * obstacles for explaining these systems, and ways to overcome them, are similar
-* this section, we give some examples of these overlapping issues, namely,
-  issues with mechanistic explanations, levels of abstraction, and bottom-up
-  versus top-down approaches.
+* this section (3), we give some examples of these overlapping issues, namely,
+  * issues with mechanistic explanations
+  * levels of abstraction, and 
+  * bottom-up versus top-down approaches
 * For each issue, we
-  * show how it arises in Inner Interpretability and fuels critiques of the
+  * show how it arises in Inner Interpretability and fuels critiques
   * explain how it played out and was tackled in Cognitive Neuroscience
-    using multilevel conceptual frameworks (Marr & Poggio, 1976) and other
-    methodological strategies that guide the development of mechanistic
+    using multilevel conceptual frameworks (Marr & Poggio, 1976) 
+    and other methodological strategies that guide the development
 
 ## 3.1. Issues with mechanistic explanation
 
-### Incomplete mechanisms in Inner Interpretability.
+### 3.1.1 Incomplete mechanisms in Inner Interpretability
 
 * Inner Interpretability is primarily concerned with uncovering
   the inner mechanisms of AI systems.
-  A classic notion of mechanistic explanation is an account of the relevant
-  *  entities, activities, and organizational features (spatial and temporal
+  * classic notions:
+  * entities, activities, and organizational features (spatial and temporal
     relationships) that interact to have a causal effect (Machamer+ 2000)
   * hE studies seem to equate mechanistic explanations solely with
-    localizing model components that have a causal effect on behaviors of
+    localizing model components that have a causal effect on behaviors
   * eg intervention methods such as ablation or activation patching,
     to find model components, such as neurons, sub-modules, and circuits, that
-    have a causal link with the behavior (eg Meng+ 2022; Vig+ 2020).
-    * hE mechanistic proposals in these studies contain gaps and are thus
-      incomplete. For instance,
-  * eg a neuron with a causal effect on the behavior may be localized, but
-    hE its operation is left unspecified. Or
-  * eg a causally relevant circuit may be mapped, but it is
+    have a causal link with the behavior (eg Meng+ 2022; Vig+ 2020)
+    * hE mechanistic proposals in these studies contain gaps eg
+  * eg a neuron with a causal effect on the behavior may be localized,
+    hE its operation is left unspecified
+  * eg a causally relevant circuit may be mapped,
     hE not decomposed into a sequence of entities performing activities
     (for good examples of such decomposition see Merullo+ 2023a; Wang+ 2022)
 * Proposing incomplete mechanisms as explanations can lead to
-  * a false sense of understanding (Craver, 2006), and can easily result in
-  * mischaracterizing elements in the mechanism. For example, a recent study
+  * a false sense of understanding (Craver, 2006)
+  * mischaracterizing elements in the mechanism
   * eg Hase+ (2024)
     probing the mechanisms of factual recall has shown that
     localizing an entity that carries factual information in a GPT model (eg MLP
     middle layers) does not mean
     that intervening in the operations of this entity will lead to the intuitive
-    outcome: effective editing of this factual information . This could be the
+    outcome (effective editing of this factual information)
   * ie a post-hoc misspecification of the operation performed by the MLP layers,
-    in the context of an incomplete mechanistic proposal that did not spell out
-    step-by-step how the output was produced.
+    in the context of an incomplete mechanistic proposal 
+    * the proposal did not spell out step-by-step how the output was produced
 
-### Attempts at complete mechanisms in Cognitive Neuroscience.
+### 3.1.2 Attempts at complete mechanisms in Cognitive Neuroscience
 
-Similarly to the field of Inner Interpretability, a significant number of
-* many studies in Cognitive Neuroscience operate under a lenient definition of
-  mechanistic explanation (Ross & Bassett, 2024). The term is often used to
-  * eg findings showing a causal relationship between a neural component and a
-    cognitive phenomenon, without providing a process description of how the
-    outcome is produced.
-* long argued that this type of work is insufficient to build mechanistic
-  explanations (Krakauer+ 2017). For instance, previous studies have shown
-* difficulty of inferring cognitive function from neural recordings (Poldrack,
-  2006), and the
+* Similarly to the field of Inner Interpretability
+* many studies in Cognitive Neuroscience operate under 
+  a lenient definition of mechanistic explanation (Ross & Bassett, 2024)
+  * eg findings showing 
+    a causal relationship between a neural component and a cognitive phenomenon,
+    without providing a process description of how the outcome is produced
+* long argued that this type of work is 
+  insufficient to build mechanistic explanations (Krakauer+ 2017)
+* difficult to infer cognitive function from neural recordings (Poldrack, 2006)
 * insufficiency of uncovering necessary and sufficient neural circuits
-  for building mechanistic explanations (Gomez-Marin, 2017).
-* multilevel analysis was introduced (Marr & Poggio, 1976, more in Sec 4;).
+  for building mechanistic explanations (Gomez-Marin, 2017)
+* multilevel analysis was introduced (Marr & Poggio, 1976, more in Sec 4;)
   * Multilevel explanations include
   * comprehensive functional characterizations of the behavior
     (what is the system doing and why)
@@ -156,48 +152,48 @@ Similarly to the field of Inner Interpretability, a significant number of
     (how the sys it doing it)
   * decomposition of the algorithms
     in a list of fine-grained and human-interpretable primitive operations and
-    representations implemented in the neural substrate (see Fig. 1).
+    representations implemented in the neural substrate (see Fig. 1)
 * A complete multilevel explanation results in a characterization of
   the relevant brain components, their activities and interactions,
-  that implement the capacity of interest.
+  that implement the capacity of interest
 * mutual constraints between levels provide an avenue to construct
-  more complete mechanistic explanations in practice (Danks, 2013; Love, 2021).
-  * results at one level can suggest what to look for at other levels.
+  more complete mechanistic explanations in practice (Danks, 2013; Love, 2021)
+  * results at one level can suggest what to look for at other levels
   * The higher levels provide a conceptual and formal structure that
     can guide the search for and characterization of neural mechanisms
-    (Griffiths+ 2010; Krakauer+ 2017). For example,
+    (Griffiths+ 2010; Krakauer+ 2017)
   * eg the location of circuits in the brain that are causally involved in
     speech processing has been known for a long time, but 2 was not until 1
     1. theoretically and empirically motivated computational steps were hypothed
     2. a better understanding of the functions of each of the neural structures
-       composing the circuit was achieved (Hickok & Poeppel, 2007).
+       composing the circuit was achieved (Hickok & Poeppel, 2007)
 * In analogy to the factual recall example (3.1.1),
   if a theoretically motivated sequence of primitive representations and
   operations had been mapped to the uncovered circuit for factual recall,
   perhaps the role assigned to the MLP layers would have been more accurate and
-  interventions would have produced the predicted result.
+  interventions would have produced the predicted result
 
 ## 3.2. Issues with levels of abstraction
 
-### Weak motivation for abstractions in Inner Interpretability.
+### 3.1.3 Weak motivation for abstractions in Inner Interpretability
 
 * Mechanisms can be explained at
   different levels of abstraction at the implementation level
   (eg neurons, circuits, modules, representational trajectories, fig 1 bottom)
   * Levels of abstraction !=
     * levels of physical organization (ie spatio-temporal scale), nor with the
-    * levels of explanation of the multilevel framework.
+    * levels of explanation of the multilevel framework
     * These are orthogonal.  ; see Fig. 1, bottom). That is,
   * ie complete explanations can be given at levels of abstraction that ignore
-    various details at other levels.
+    various details at other levels
   * eg explanations of how LLMs can retrieve facts have been given at the level
     of sub-module operations, without referring to the neurons, layers, and
     non-linearities composing them (Chughtai+ 2023; Geva+ 2023).  Importantly,
   * some levels of abstraction may lead to explanations that are
-    more human-intelligible and can be efficiently uncovered across model sizes.
+    more human-intelligible and can be efficiently uncovered across model sizes
 * In practice, abst level chosen not based on mechanistic principles
   but rather arbitrarily (eg based on previous studies),
-  without examining their implications.
+  without examining their implications
   * Weak motivations for abstractions may block progress in building a robust
     understanding of the behavior. For example,
   * eg some search at the level of neurons, based on previous empirical findings
@@ -205,12 +201,12 @@ Similarly to the field of Inner Interpretability, a significant number of
   * hE relevant features may be encoded in superposition (Elhage+ 2022),
     * ie abstraction level = ‘directions in activation space’. In addition, it
   * microscopic levels of abstraction may not be computationally feasible in
-    large models (Adolfi+ 2024; Zou+ 2023).
+    large models (Adolfi+ 2024; Zou+ 2023)
 
-### Attempts at choosing better abstractions in Cognitive Neuroscience.
+### 3.1.4 Attempts at choosing better abstractions in Cognitive Neuroscience
 
 Neurobiological processes can also be characterized at different levels of abstr
-* the choice is consequential (Barack & Krakauer, 2021).
+* the choice is consequential (Barack & Krakauer, 2021)
 * mapping
   * The problem of choosing an appropriate level of abstraction has been
     discussed in cog neurosci in the context of a mapping problem: to build
@@ -222,30 +218,30 @@ Neurobiological processes can also be characterized at different levels of abstr
   * the level of primitive operations and representations =
     depicting the set of cognitive ‘parts’, while
   * the implementation level encodes the set of neurobiological components
-    (Poeppel, 2016).
+    (Poeppel, 2016)
   * The selection of primitive candidates is motivated by theories of
     cognitive functions that have been formally and empirically validated. But
   * choice also constrained by the type of operations that can be implemented in
-    the brain.
+    the brain
   * The reverse is also true:
     the decomposition into neural components at the implementation level is
-    constrained by the list of plausible primitives.
+    constrained by the list of plausible primitives
     Therefore, the choice of abstraction
     both at the level of primitives and at the implementation level
     can be guided by the quality of
     the match it affords between neural and cognitive ‘parts’. For instance,
   * eg segmentation operations were long hypothesized as
-    computational primitives of speech recognition.
+    computational primitives of speech recognition
     * To understand their implementation in the brain,
       cognitive neuroscientists found it useful to
       abstract away from neural circuit connectivity
       to focus instead on the level of oscillations of neuronal ensembles
       (Giraud & Poeppel, 2012; Poeppel & Assaneo, 2020)
-    * This abstraction has led to productive research programs.
+    * This abstraction has led to productive research programs
 * Comparably, in Inner Interpretability, some recent approaches have
   proposed to adjust the level of abstraction
   of high-level theories (eg of the variables in causal models)
-  to better align with empirical data (Geiger+ 2023).
+  to better align with empirical data (Geiger+ 2023)
   * More work is needed to also guide this abstraction at the implementat level
 
 ## 3.3. Issues with bottom-up versus top-down approaches
@@ -258,7 +254,7 @@ Neurobiological processes can also be characterized at different levels of abstr
     since alternative mechanisms may lead to the same empirical observation. As
 * a bottom-up approach named mechanistic interpretability was introduced to
   * The term mechanistic interpretability may cause confusion, as both top-down
-    and bottom-up research study mechanisms.
+    and bottom-up research study mechanisms
   * ie “without a priori theories” (Olah, 2023). They propose to
   * decompose the network into the smallest elements possible,
     thoroughly investigate their functions and interactions
@@ -272,25 +268,25 @@ Neurobiological processes can also be characterized at different levels of abstr
   * a choice is being made regarding
     which neural component to analyze, at which level of abstraction,
     what conditions to perturb, which behaviors to analyze as responses, etc. In
-  * heavily relies on the interpretations made by a human observer.
-* Automatic interpretability methods are not free of these assumptions either.
+  * heavily relies on the interpretations made by a human observer
+* Automatic interpretability methods are not free of these assumptions either
   The neurons-versus-directions example (3.2.1) illustrates the assumed levels
-  of abstraction in automatic discovery methods.
+  of abstraction in automatic discovery methods
 * inferences that do not scale up to the capacities and models of interest that
   * vast space of research strategies without a priori theories,
   ~> bottom-up studies start by tackling small problems in small networks
   that are easily interpretable with available tools. However,
   * hE the ultimate goals of understanding are related to the more complex
-    capacities of large AI systems.
+    capacities of large AI systems
   * Most work assumes, without guarantees, that these research strategies will
-    eventually scale beyond toy problems and models.
+    eventually scale beyond toy problems and models
 
-### Methodology-aware approaches in Cognitive Neuroscience.
+### Methodology-aware approaches in Cognitive Neuroscience
 
 * Whether top-down or bottom-up approaches are more effective in mech explan
-  discussed in Cognitive Neuroscience since its origins (see appendix Fig.  3).
+  discussed in Cognitive Neuroscience since its origins (see appendix Fig.  3)
   * Top-down approaches start by defining and decomposing the behavior of
-    interest computationally.
+    interest computationally
   * Algorithmic candidates for these computations can then be linked to neural
     processes (Krakauer+ 2017; Egan, 2018),
   * Bottom-up approaches
@@ -305,21 +301,21 @@ Neurobiological processes can also be characterized at different levels of abstr
     into high-level explanations of cognitive abilities. The idea was that
   * looking for regularities at the level of neural ‘stuff’ would eventually
     reveal their underlying mechanistic organization. However, these approaches
-  * hE “overpromised and underdelivered” (Gomez-Marin, 2021).
+  * hE “overpromised and underdelivered” (Gomez-Marin, 2021)
 * two reasons for this failure. First,
   * there is rarely a one-to-one mapping between neural parts (e.g. circuits)
     and the algorithmic or functional descriptions of the cognitive capacities
     they implement (Gunaratne+ 2017). Second,
   * bottom-up approaches are not free of assumptions. These are needed to
-    narrow down vast search spaces that cannot be explored exhaustively.
+    narrow down vast search spaces that cannot be explored exhaustively
     * The selection of neural parts and processes for investigation is
-      necessarily based on such preconceptions.
+      necessarily based on such preconceptions
       Candidate cognitive operations and representations are also selected for
-      exploration based on explicit or implicit assumptions.
+      exploration based on explicit or implicit assumptions
 * Cognitive Neuroscience has learned this lesson the hard way. Various
   * radical top-down and bottom-up approaches (Buzsáki, 2020; Krakauer+ 2017;
     Niv, 2021) and
-  * many of the promises have been overstated on both sides (Gomez-Marin, 2021).
+  * many of the promises have been overstated on both sides (Gomez-Marin, 2021)
   * now clear that the simultaneous execution of combined approaches is
     necessary to discover their invariants and reach useful mechanistic
     explanations (Poeppel & Adolfi, 2020). This more pluralistic process
@@ -337,7 +333,7 @@ Neurobiological processes can also be characterized at different levels of abstr
 * Our running example will be factual recall, a frequently studied topic in
   (Hernandez+ 2023; Meng+ 2022; Geva+ 2023; Chughtai+ 2023; Yu+ 2023). We will
   * how the strategies we propose can be applied to study the inner mechanisms
-    of language transformers that implement the capacity to recall facts.
+    of language transformers that implement the capacity to recall facts
 
 ## 4.1 Building multilevel mechanistic explanations
 
@@ -345,16 +341,16 @@ Neurobiological processes can also be characterized at different levels of abstr
   analyzing and comparing the performance of machine learning models
   (Hamrick & Mohamed, 2020)
 * we show that a multilevel analysis of capacities also provides a useful
-  conceptual structure to investigate their inner mechanisms.
+  conceptual structure to investigate their inner mechanisms
   * Each level offers a qualitatively different description of the mechanism
   * ie each level employs a specialized terminology and provides a different
-    angle of analysis (see appendix C for a discussion on their separability).
+    angle of analysis (see appendix C for a discussion on their separability)
   * A productive research program in Inner Interpretability makes use of
     mutual constraints across the levels
-    to arrive at a complete mechanistic explanation.
+    to arrive at a complete mechanistic explanation
 * Next, we explain how to locate each level of explanats in inner interp projs,
   and how to use mutual constraints between levels
-  to converge on useful mechanistic explanations.
+  to converge on useful mechanistic explanations
 
 ### 4.1.1 Computational Problems
 
