@@ -328,10 +328,10 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 # 4 how to apply the lessons from cog neurosci to inner interpretabilt
 
 * a conceptual framework for Inner Interpretabil, and concrete method strategies
-* Our running example will be factual recall, a frequently studied topic in
-  (Hernandez+ 2023; Meng+ 2022; Geva+ 2023; Chughtai+ 2023; Yu+ 2023). We will
-  * how the strategies we propose can be applied to study the inner mechanisms
-    of language transformers that implement the capacity to recall facts
+* Our running example will be factual recall, a frequently studied topic
+  (Hernandez+ 2023; Meng+ 2022; Geva+ 2023; Chughtai+ 2023; Yu+ 2023)
+* how the strategies we propose can be applied to study the inner mechanisms 
+  of language transformers that implement the capacity to recall facts
 
 ## 4.1 Building multilevel mechanistic explanations
 
@@ -346,13 +346,129 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * A productive research program in Inner Interpretability makes use of
     mutual constraints across the levels
     to arrive at a complete mechanistic explanation
-* Next, we explain how to locate each level of explanats in inner interp projs,
-  and how to use mutual constraints between levels
-  to converge on useful mechanistic explanations
+* Next, we explain how to 
+  * locate each level of explanats in inner interp projs, and how to 
+  * use mutual constraints between levels to converge on useful mech explanats
 
 ### 4.1.1 Computational Problems
 
+* define and characterize the phenomena to be explained (Craver, 2006). 
+* In the framework of multilevel explanation (see Fig. 1), 
+  a systematic behavior of interest (eg factual recall) is selected and
+  described at the computational level (Marr & Poggio, 1976). 
+  * A computational description gives a functional specification of the capacity
+    underlying the observed behavior (ie, what the system is doing). Here, 
+  * the capacity can be characterized as an information-processing task where
+    the system maps inputs to outputs.
+  * also formalizes the input and output domains, and 
+  * may specify additional properties or parameters of the mapping 
+    (Shagrir & Bechtel, 2017)
+
+* The difference between observed behavior and underlying capacity is important.
+  * It is intuitive to 
+    observe some complex-looking model behavior (eg the classification of images
+    of different animals using an abstract category such as ‘animal’) and 
+    infer an interesting capacity of the model (eg the ability to build rich
+    representations that abstract away from particular animals such as cats or
+    dogs). However, 
+  * hE the same behavior can be the consequence of diff underlying capacities
+  * AI models can exploit ‘shortcuts’ 
+    ~> often some of the true underlying capacities turn out to be uninteresting
+  * eg1 cats and dogs can be distinguished from inanimate objects by 
+    * building abstract representations, but this may also be achieved by
+    * exploiting contextual cues given by confounds in training datasets.
+  * eg2 Mitchell, 2021; Mitchell & Krakauer, 2023; Bowers+ 2022)
+
+* eg3 factual recall, a 
+  * capacity intuitively described as the recall of truthful knowledge about
+    entities in the world. For instance, a fact might be 
+    * eg ‘Paris is the capital of France’, and the 
+    * retrieval of ‘Paris’ in response to the prompt ‘The capital of France is
+      [—]’ is an example of factual recall behavior of the model. 
+    * This intuitive verbal definition is insufficient to carry out a scientific
+      analysis of the mechanisms that enable its emergence in a LLM. To be 
+  * more precise, we can define factual recall as the capacity to 
+    recall an attribute (eg Paris) when prompted with a subject (eg France) and
+    a relationship (eg capital), from a particular knowledge domain (eg
+    political geography). A 
+  * formal definition of the capacity could be constructed as follows 
+    (to be refined iteratively)
+    * Definition 4.1 (Facts and fact domains).  
+    * A fact is a 3-tuple F=(S,R,A)∈𝒟 , where S is a subject, R is a relation, A
+      is an attribute, and 𝒟={F1,F2,…,Fn} represents a fact domain.
+      Incompleteness of a fact tuple is denoted with ⊥ in the corresponding
+      component.
+    * Definition 4.2 (Factual recall).  
+      * Computational problem: 𝒟-FactualRecall 
+      * Input: An incomplete fact tuple (Def. 4.1), FI=(S,R,⊥) corresponding to
+        a complete fact F=(S,R,A)∈𝒟, where 𝒟 is a constant fact domain.  
+      * Output: A completion FC of FI such that FC∈𝒟.
+
+* A computational level explanation should also specify 
+  why the behavior occurs in its specific context (Shagrir & Bechtel, 2017, )
+  * resource-rational analysis: Lieder & Griffiths 2020). That is, it should
+  * ie how environmental properties constrain and shape the function of the sys
+  * fact recall: a context where the model is expected to deliver truthful info
+    (eg a chatbot interacting with users) encourages the emergence of factual recall.
+
+* Computational-level descriptions (see Fig. 1, top) can be 
+  tested both formally and empirically. Descriptions at this level take the form
+  of system capacities as computational problems (eg Def. 4.2). But, 
+  * not all computational problems that can be written down describe capacities
+    that are possible in practice (eg they are uncomputable or intractable;
+    Wareham, 1998; or fall outside the expressive power of the AI architecture;
+    Strobl+ 2023)
+  * Overlooking this can lead to explanations that are inconsistent between
+    levels. For instance, one could inadvertently propose a computational-level
+  * eg capacity outside the class of problems that the model architecture can
+    solve (Strobl, 2023; Strobl+ 2023, viz.), yielding 
+    inconsistency between computational and implementation levels. Indeed, the
+    choice of the computational-level description can be guided by examining the
+    functions that can be yielded by implementational properties of the model,
+    such as its architectural design, optimization strategy, or initialization
+* proposals at the computational level can be formally tested to determine if
+  they are possible in the real world (Garey & Johnson, 1979; Downey & Fellows,
+  2013; Wareham, 1998)
+  * eg using the formal tools of theoretical computer science;), 
+    under relevant constraints such as the model architecture.
+
+Empirically, researchers can study the behavior of interest to characterize the
+reliability and flexibility of the underlying capacity, and to determine any
+relevant restrictions. Behaviors of foundation models, for instance, cannot be
+taken for granted, even for simple problems (Bommasani+ 2021). 
+* Established benchmarks, often named after capacities (“NLU”, “commonsense rea)
+  do not always test these fully and might not address questions of interest
+  (Mitchell & Krakauer, 2023, viz.).
+* Customized benchmark datasets are needed to properly test computational-level
+  proposals (Moskvichev+ 2023, eg )
+
 ### 4.1.2 Algorithmic descriptions
+
+* Multilevel explanations contain a description of the 
+  algorithms and data structures that implement the computational theory 
+  (Marr & Poggio, 1976). At this level, 
+  * a sequence of human-understandable steps that make the capacity possible is
+  * can also be provided in the form of causal models (Geiger+ 2023).
+  * cannot be ascertained from the study of the capacity alone because 
+    a single capacity can be realized by different algorithms (Zhong+ 2023)
+
+* eg The Attribute Extraction procedure (Algorithm 1) is a candidate algorithm
+  for the computational problem 𝒟-FactualRecall (Def. 4.2), 
+  * inspired by Chughtai+ (2023). 
+    It consists of a series of steps that extract attributes related to the
+    subject and relationship entities included in a factual recall prompt
+  * outputs the attribute that is highly associated to both the subject and
+    relationship. The algorithm 
+  * starts from an incomplete fact tuple containing input representations,
+    subject S and relation R. 
+  * The AttributeBoost subroutine takes as input an element of the incomplete
+    tuple, and 
+    outputs a vector whose components correspond to a pre-defined vocabulary,
+    where the entries associated with attributes of the input are numerically
+    boosted. 
+  * The AttributeCombine step combines the boosted attribute vectors.
+  * AttributeMax then outputs the maximum-value attribute of the combined
+    vectors. 
 
 ### 4.1.3 Primitive representations and operations
 
@@ -360,15 +476,15 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 
 ## 4.2 Building hypotheses and conducting severe tests
 
-Previous work has already emphasized the need for rigorous hypothesis-testing procedures in interpretability research (Leavitt & Morcos, 2020; Räuker et al., 2023). While an increasing number of studies are adopting these practices, there is ample room for improving how hypotheses are derived and empirically tested when evaluating mechanistic proposals. To begin with, candidate hypotheses should be tightly linked to mechanistic conjectures. Continuing with the factual recall example, one possible hypothesis could be: “extraction of subject attributes is conducted in subject tokens via key-value memory pair systems implemented by mid-layer MLP modules”. This only tackles one element of the mechanism but in a realistic experiment, hypotheses should be made about all components of the proposal.
+Previous work has already emphasized the need for rigorous hypothesis-testing procedures in interpretability research (Leavitt & Morcos, 2020; Räuker+ 2023). While an increasing number of studies are adopting these practices, there is ample room for improving how hypotheses are derived and empirically tested when evaluating mechanistic proposals. To begin with, candidate hypotheses should be tightly linked to mechanistic conjectures. Continuing with the factual recall example, one possible hypothesis could be: “extraction of subject attributes is conducted in subject tokens via key-value memory pair systems implemented by mid-layer MLP modules”. This only tackles one element of the mechanism but in a realistic experiment, hypotheses should be made about all components of the proposal.
 
-Concrete and falsifiable empirical predictions are derived from mechanistic hypotheses. In the factual recall example, the following empirical predictions could be made: “one or more vectors in the first MLP parameter matrix will encode values that highly activate with subject tokens. The corresponding vectors of the second MLP matrix will produce distributional updates that promote attributes related to the subject.” Empirical predictions should differ from those of a reasonable baseline condition. For instance, they should minimally differ from those made about untrained models. Similarly, it is important to assess whether any other plausible mechanism could produce the same empirical predictions and to compare candidates. Competing mechanistic proposals should have true potential for explaining the capacity (Wilson & Collins, 2019; see eg Zhong et al., 2023).
+Concrete and falsifiable empirical predictions are derived from mechanistic hypotheses. In the factual recall example, the following empirical predictions could be made: “one or more vectors in the first MLP parameter matrix will encode values that highly activate with subject tokens. The corresponding vectors of the second MLP matrix will produce distributional updates that promote attributes related to the subject.” Empirical predictions should differ from those of a reasonable baseline condition. For instance, they should minimally differ from those made about untrained models. Similarly, it is important to assess whether any other plausible mechanism could produce the same empirical predictions and to compare candidates. Competing mechanistic proposals should have true potential for explaining the capacity (Wilson & Collins, 2019; see eg Zhong+ 2023).
 
-Hypotheses can be evaluated using severe tests (Mayo, 2018), which have been recently introduced to the field of Cognitive Neuroscience to better evaluate how empirical practices and findings contribute to the assessment of models of human cognition (Aktunç, 2014; Bowers et al., 2023). Concretely, empirical observations and the methods used to evaluate them should have a high probability of falsifying a mechanistic proposal if it is incorrect. Severe tests can be extended to the field of AI (Bowers et al., 2023). Inner interpretability researchers should ask themselves: if the hypothesized mechanism is absent, how likely is the method to reveal its absence? Severe tests require work examining the adequacy of the methods themselves, for instance, by exploring whether they can falsify mechanistic hypotheses about a system whose design principles are known.
+Hypotheses can be evaluated using severe tests (Mayo, 2018), which have been recently introduced to the field of Cognitive Neuroscience to better evaluate how empirical practices and findings contribute to the assessment of models of human cognition (Aktunç, 2014; Bowers+ 2023). Concretely, empirical observations and the methods used to evaluate them should have a high probability of falsifying a mechanistic proposal if it is incorrect. Severe tests can be extended to the field of AI (Bowers+ 2023). Inner interpretability researchers should ask themselves: if the hypothesized mechanism is absent, how likely is the method to reveal its absence? Severe tests require work examining the adequacy of the methods themselves, for instance, by exploring whether they can falsify mechanistic hypotheses about a system whose design principles are known.
 
 ## 4.3 Designing experiments
 
-Insights about the adequacy of mechanistic proposals can be gained by investigating input conditions that modulate the behavior of the model (Craver, 2006). Certain environmental conditions can precipitate the occurrence of a behavior, inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or modulate it. Experiments can mimic these conditions and evaluate whether hypothesized mechanisms effectively account for the modulation of the model’s capabilities. Failure to provide adequate explanations and predictions suggests missing or erroneous elements in mechanistic proposals. As an example, models may fail to retrieve a fact because it was not available in the training set and thus not learned, or because the prompt was constructed in a way that led to failures in outputting the information (Jiang et al., 2020). Presumably, the mechanisms behind these failures are different, and mechanistic proposals should be able to differentiate them.
+Insights about the adequacy of mechanistic proposals can be gained by investigating input conditions that modulate the behavior of the model (Craver, 2006). Certain environmental conditions can precipitate the occurrence of a behavior, inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or modulate it. Experiments can mimic these conditions and evaluate whether hypothesized mechanisms effectively account for the modulation of the model’s capabilities. Failure to provide adequate explanations and predictions suggests missing or erroneous elements in mechanistic proposals. As an example, models may fail to retrieve a fact because it was not available in the training set and thus not learned, or because the prompt was constructed in a way that led to failures in outputting the information (Jiang+ 2020). Presumably, the mechanisms behind these failures are different, and mechanistic proposals should be able to differentiate them.
 
 In addition to exploring these controlled experimental conditions, mechanisms should also be able to explain behavior under naturalistic conditions. For example, during model deployment, the way users construct prompts to extract factual information is more variable than those of controlled experiments. To be useful for the broader goals of AI, studies should ideally demonstrate that they can explain the manifestation of the capacity in these naturalistic settings.
 
@@ -376,11 +492,11 @@ In addition to exploring these controlled experimental conditions, mechanisms sh
 
 Multilevel explanations are often expected to generalize across conditions. Some of these conditions are explicit in the computational description. For instance, mechanisms are expected to remain invariant across input subdomains. In the factual recall case, the capacity could in principle be investigated separately for various fact subdomains (eg geography, politics, literature). However, the focus is to be kept on discovering the invariants, since these capacities are hypothesized to be manifestations of a more general capability of the system.
 
-Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong et al., 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009, viz.).
+Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong+ 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009, viz.).
 
 ## 4.5 Refining mechanistic proposals and conceptual frameworks
 
-Mechanistic proposals are to be continuously improved with new theoretical and empirical findings. When a change to one of the levels of explanation is made, all other levels need to be iteratively revised by imposing mutual constraints. Importantly, mechanistic proposals do not have to be complete to be tested or to be useful more generally. Mechanistic sketches (i.e. explanations that contain gaps), can point to productive avenues for research (Bechtel, 2007; Craver, 2006), within and across research projects, as long as their role in more comprehensive explanations is on the horizon. Indeed, mechanistic proposals of factual recall in the Inner Interpretability literature have been increasingly refined and filled in, evidencing a productive line of work.
+Mechanistic proposals are to be continuously improved with new theoretical and empirical findings. When a change to one of the levels of explanation is made, all other levels need to be iteratively revised by imposing mutual constraints. Importantly, mechanistic proposals do not have to be complete to be tested or to be useful more generally. Mechanistic sketches (ie explanations that contain gaps), can point to productive avenues for research (Bechtel, 2007; Craver, 2006), within and across research projects, as long as their role in more comprehensive explanations is on the horizon. Indeed, mechanistic proposals of factual recall in the Inner Interpretability literature have been increasingly refined and filled in, evidencing a productive line of work.
 
 Moreover, it is essential to continuously revisit the utility of the adapted conceptual framework and methodological strategies for guiding the development of mechanistic explanations. Newer reappraisals of the multilevel framework, and how it is adapted to Inner Interpretability research, may lead to the formulation of better mechanistic explanations. For example, it has recently been suggested that separate levels should be added to the multilevel framework to describe how intelligent systems learn, and how such learning is the product of evolution (Poggio, 2012). However, adapting these levels to inner interpretability research entails challenges, since the learning constraints/goals and the conceptualization of evolution processes in biological systems cannot be easily extrapolated to that of artificial systems. Future work is needed to conceptualize this adaptation.
 
