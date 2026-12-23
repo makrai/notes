@@ -507,39 +507,39 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 
 * need for rigorous hypothesis-testing procedures in interpretability research
   (Leavitt & Morcos, 2020; Räuker+ 2023).
-  * an increasing number of studies are adopting these practices, there is 
-  * hE room for improving how hypotheses are derived and empirically tested 
-    when evaluating mechanistic proposals. To begin with, 
+  * an increasing number of studies are adopting these practices, there is
+  * hE room for improving how hypotheses are derived and empirically tested
+    when evaluating mechanistic proposals. To begin with,
   * candidate hypotheses should be tightly linked to mechanistic conjectures.
-  * eg factual recall, hypothesis could be: 
+  * eg factual recall, hypothesis could be:
     “extraction of subject attributes is conducted in subject tokens via
-    key-value memory pair systems implemented by mid-layer MLP modules”. 
+    key-value memory pair systems implemented by mid-layer MLP modules”.
   * This only tackles one element of the mechanism but in a realistic
   * experiment, hypotheses should be made about all components of the proposal.
 
 * Concrete and falsifiable empirical predictions are derived from mech hypoths
-  * eg factual recall, the following empirical predictions could be made: 
+  * eg factual recall, the following empirical predictions could be made:
     “one or more vectors in the first MLP parameter matrix will encode values
-    that highly activate with subject tokens. 
+    that highly activate with subject tokens.
     The corresponding vectors of the second MLP matrix will produce
     distributional updates that promote attributes related to the subject.”
   * predictions should differ from those of a reasonable baseline condition. For
-    * eg from those made about untrained models. Similarly, it is 
-  * important to assess whether any 
+    * eg from those made about untrained models. Similarly, it is
+  * important to assess whether any
     other plausible mechanism could produce the same empirical predictions and
   * Competing mechanistic proposals should have true potential for explaining
     (Wilson & Collins, 2019; see eg Zhong+ 2023)
 
 * Hypotheses can be evaluated using severe tests (Mayo, 2018) of cog neurosci
   * introduced to cog neurosci to better evaluate how empirical practices and
-    findings contribute to the assessment of models of human cognition 
-    (Aktunç, 2014; Bowers+ 2023). Concretely, 
-  * empirical observations and the methods used to evaluate them 
+    findings contribute to the assessment of models of human cognition
+    (Aktunç, 2014; Bowers+ 2023). Concretely,
+  * empirical observations and the methods used to evaluate them
     should have a high probability of falsifying a mechanistic proposal if it is
     incorrect.
   * can be extended to the field of AI (Bowers+ 2023). Inner interpretability
     researchers should ask themselves: if the hypothesized mechanism is absent,
-  * examining eg whether they can falsify mechanistic hypotheses 
+  * examining eg whether they can falsify mechanistic hypotheses
     about a system whose design principles are known
 
 ## 4.3 Designing experiments
@@ -547,18 +547,18 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * input conditions that modulate the behavior of the model (Craver, 2006).
   * Certain environmental conditions can precipitate [kirobbant] a behavior,
     inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or
-    modulate it. 
-  * Experiments can mimic these conditions and evaluate 
+    modulate it.
+  * Experiments can mimic these conditions and evaluate
     whether hypothesized mechanisms effectively account for the modulation of
-* Failure to provide adequate explanations and predictions 
+* Failure to provide adequate explanations and predictions
   suggests missing or erroneous elements in mechanistic proposals. As an
-  * eg LLM may fail to retrieve a fact because 
+  * eg LLM may fail to retrieve a fact because
     it was not available in the training set and thus not learned, or because
     the prompt was constructed in a way that led to failures (Jiang+ 2020)
-    * the mechanisms behind these failures are different, and 
+    * the mechanisms behind these failures are different, and
       mechanistic proposals should be able to differentiate them.
 
-* explain behavior under naturalistic conditions. For example, 
+* explain behavior under naturalistic conditions. For example,
   * during deployment prompts are more variable than those of controlled exper.
   * explain the manifestation of the capacity in these naturalistic settings.
 
@@ -568,7 +568,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * eg input subdomains.
   * factual recall: fact subdomains (eg geography, politics, literature).
   * nL the focus is to be kept on discovering the invariants, since these
-    capacities are hypothesized to be manifestations of 
+    capacities are hypothesized to be manifestations of
     a more general capability of the system.
 * Other invariant conditions are left implicit in the computational explanation.
   * eg which kind of models are expected to implement the capacity is often left
@@ -580,17 +580,119 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 
 ## 4.5 Refining mechanistic proposals and conceptual frameworks
 
-* When a change to one of the levels of explanation is made, 
-  all other levels need to be iteratively revised 
+* When a change to one of the levels of explanation is made,
+  all other levels need to be iteratively revised
   by imposing mutual constraints.
 * mechanistic proposals do not have to be complete to be tested or to be useful
-* Mechanistic sketches (ie explanations that contain gaps), can point to
-  productive avenues for research (Bechtel, 2007; Craver, 2006), within and
-  * their role in more comprehensive explanations is on the horizon. Indeed,
-    mechanistic proposals of factual recall in the Inner Interpretability
-    literature have been increasingly refined and filled in, evidencing a
-    productive line of work.
+* Mechanistic sketches (ie explanations that contain gaps), i
+  can point to productive avenues for research (Bechtel, 2007; Craver, 2006),
+  * with their role in more comprehensive explanations is on the horizon.
+  * eg mechanistic proposals of factual recall in Inner Interpretability
+    have been increasingly refined and filled in: a productive line of work.
 
-Moreover, it is essential to continuously revisit the utility of the adapted conceptual framework and methodological strategies for guiding the development of mechanistic explanations. Newer reappraisals of the multilevel framework, and how it is adapted to Inner Interpretability research, may lead to the formulation of better mechanistic explanations. For example, it has recently been suggested that separate levels should be added to the multilevel framework to describe how intelligent systems learn, and how such learning is the product of evolution (Poggio, 2012). However, adapting these levels to inner interpretability research entails challenges, since the learning constraints/goals and the conceptualization of evolution processes in biological systems cannot be easily extrapolated to that of artificial systems. Future work is needed to conceptualize this adaptation.  
+* continuously revisit the utility of 
+  the adapted conceptual framework and methodological strategies 
+  for guiding the development of mechanistic explanations. 
+  * Newer reappraisals of the multilevel framework, and how it is adapted to
+    Inner Interpretability research, may lead to the formulation of better
+    mechanistic explanations. For example, it has recently been suggested that
+  * separate levels should be added to the multilevel framework to describe 
+    how intelligent systems learn, and 
+    how such learning is the product of evolution (Poggio, 2012). However,
+  * hE the learning constraints/goals 
+    and the conceptualization of evolution processes in biological systems
+    cannot be easily extrapolated to that of artificial systems. Future work.
 
 # 5 how to better integrate past and future studies and address critiques
+
+
+
+* This framework can be used to examine the mechanisms of AI models 
+  regardless of the complexity of their architecture, training data, or task
+  * Studies probing more complex systems and capacities may especially benefit,
+    as we abstract from irrelevant implementational details and 
+    we are generalizable to a variety of controlled and naturalistic contexts.
+
+## Situating previous studies
+
+* Studies in Inner Interpretability used to appear hard to reconcile 
+  given their rationale and methods 
+  * now have a coherent relationship in the multilevel framework proposed here.
+* some work can be understood as providing 
+  * algorithmic-level descriptions
+    * how they are realized at the implementation level 
+      (Chughtai+ 2023; Merullo+ 2023a; Wang+ 2022; Zhong+ 2023). Similarly,
+  * causal abstraction and structural equation modeling have
+  * evaluate how algorithmic descriptions fit the empirical data acquired at
+    the implementation level 
+    (Beckers & Halpern, 2019; Chalupka+ 2017; Geiger+ 2023; Rubenstein+ 2017)
+  * primitive operations and representations across domains, architectures, and
+    sub-modules (Geva+ 2021; Olsson+ 2022; Vilas+ 2023). Still, another body of
+  * heuristics for localization of causally relevant components at the imp level
+    via automated circuit- and feature-finding procedures 
+    (Burns+ 2022; Conmy+ 2023; Gurnee+ 2023)
+
+## Identifying research gap and productive research avenues
+
+* Future directions derive directly from the aspects of the framework that are
+  * formalizing capacities and theoretically analyzing their computatl viability
+  * understanding of the assumptions of common inner interpretability methods is
+  * mechanistic sketches that span all four levels of the explanation are
+
+* how a new research domain could be studied, or make it easy to 
+  * locate gaps in some less-studied lines of research. For example, it can be
+  * eg aspects for improvement in studies probing the formation of abstract
+    representations in neural networks. As explained in section 4.1.1, instead
+    of providing descriptions of behaviors, future work could focus on
+    formalizing capacities and 
+    later determining with theoretical and empirical work 
+    the behaviors that would be adequate reflections of them in a variety of
+    scenarios. 
+    At the algorithmic level, Inner Interpretability studies have traditionally
+    analyzed 
+    at which stages of the model hierarchy abstract representations emerge
+    (Ilin+ 2017). However, 
+    hE ? sequence of algorithmic steps that build these abstract representations
+* ? differ
+  * the primitives put in use to form abstract representations differ from those
+  * primitives of more concrete concepts, 
+    as suggested by research in Cognitive Neuroscience. 
+  * At the implementation level, no studies have probed 
+    the right abstraction level or distributive nature 
+    of the model components supporting abstract representations.
+
+## Addressing criticisms. This framework offers guidance on how to addresses
+
+* critiques arguing that the field 
+  * lack of consensus and clarity on 
+    what a mechanistic understanding of a system is and how to build it.
+  * limited applicability to practical problems or realistic models, this work
+    * we shift the focus to studying well-defined capacities 
+      that link to real-world applications, and 
+    * we provide concrete strategies to do so. In addition, 
+* building a false sense of understanding and making misleading claims, by (i)
+  * this framework helps avoid by
+    * encouraging a more comprehensive characterization of model capacities 
+      via multilevel analysis, inter-level constraints, and converging lines of
+      evidence, 
+    * emphasizing the use of methods involving severe tests 
+      to yield robust findings with assumption-aware interpretations.
+
+# Impact statement
+
+* The framework can be used to research the safety of the internal mechanisms of
+  * the computational level can facilitate the fine-grained formalization and
+    evaluation of the set of capacities (not behaviors) that the system should,
+    or should not, possess according to the safety standards. 
+  * The algorithmic level encourages spelling out and investigating 
+    if the algorithms that the system deploys are acceptable and guarantee safe
+    behaviors of the model. In turn, 
+  * the primitives and implementation levels call for research on 
+    * how fragile the uncovered mechanisms are, and 
+    * how they can be edited for safety reasons.
+* effective inner interpretability techniques should ultimately be useful to
+  make systems safer to interact with, and more energy-efficient.
+* hE, other lines of work are more urgent/well-documented than Inner Interpretab
+  * training data curation problems (Birhane+ 2024) and fostering responsible
+  * carbon emissions (Luccioni & Hernandez-Garcia, 2023; Luccioni+ 2023) are
+  * the benefits of inner interpretability in this context are more speculative
