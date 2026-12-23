@@ -29,9 +29,9 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * similar issues to cog neurosci
   * cog neurosci has extensively dealt with the same issues
   * see Lindsay & Bau, 2023, for more general links
-* we, a position paper, explain the connections between 
+* we, a position paper, explain the connections between
   issues in AI Inner Interpretability and those in Cognitive Neuroscience
-  * we can take advantage of these links to derive lessons and 
+  * we can take advantage of these links to derive lessons and
     concrete conceptual and methodological strategies to interpret AI systems
 
 # 2 Inner Interpretability and current critiques directed at it
@@ -40,7 +40,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * name: inner interpretability (for a review see Räuker+ 2023)
   * A significant amount of work in this field is concerned with explaining
     how the inner mechanisms of these models give rise to their capabilities
-  * differs from other lines of interpretability research where 
+  * differs from other lines of interpretability research where
     the behavior of the model is attributed to specific properties of
     the input or the training dataset (Bommasani+ 2021)
 * eg characterize the model
@@ -63,11 +63,11 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * ? current methodological strategies will lead to any meaningful insights
   * research practices in use are likely to lead to a false sense of understand,
     which results in misleading or contradictory claims (Räuker+ 2023)
-  * weak generalization to real-world problems or models 
+  * weak generalization to real-world problems or models
     (Doshi-Velez & Kim, 2017; Räuker+ 2023)
   * what it means to mechanistically understand a model (Krishnan, 2020)
     * lack of clarity regarding the overarching questions of the field
-  * research guided by the availability of technology and heuristics 
+  * research guided by the availability of technology and heuristics
     (ie, a hardware-software lottery; Hooker, 2021)
 * The outlined issues seem to arise from a lack of consensus on how to
   * build mechanistic explanations, and how to
@@ -90,12 +90,12 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * obstacles for explaining these systems, and ways to overcome them, are similar
 * this section (3), we give some examples of these overlapping issues, namely,
   * issues with mechanistic explanations
-  * levels of abstraction, and 
+  * levels of abstraction, and
   * bottom-up versus top-down approaches
 * For each issue, we
   * show how it arises in Inner Interpretability and fuels critiques
   * explain how it played out and was tackled in Cognitive Neuroscience
-    using multilevel conceptual frameworks (Marr & Poggio, 1976) 
+    using multilevel conceptual frameworks (Marr & Poggio, 1976)
     and other methodological strategies that guide the development
 
 ## 3.1. Issues with mechanistic explanation
@@ -103,7 +103,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 ### 3.1.1 Incomplete mechanisms in Inner Interpretability
 
 * Inner Interpretability is primarily concerned with uncovering
-  the inner mechanisms of AI systems.
+  the inner mechanisms of AI systems
   * classic notions:
   * entities, activities, and organizational features (spatial and temporal
     relationships) that interact to have a causal effect (Machamer+ 2000)
@@ -128,18 +128,18 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
     that intervening in the operations of this entity will lead to the intuitive
     outcome (effective editing of this factual information)
   * ie a post-hoc misspecification of the operation performed by the MLP layers,
-    in the context of an incomplete mechanistic proposal 
+    in the context of an incomplete mechanistic proposal
     * the proposal did not spell out step-by-step how the output was produced
 
 ### 3.1.2 Attempts at complete mechanisms in Cognitive Neuroscience
 
 * Similarly to the field of Inner Interpretability
-* many studies in Cognitive Neuroscience operate under 
+* many studies in Cognitive Neuroscience operate under
   a lenient definition of mechanistic explanation (Ross & Bassett, 2024)
-  * eg findings showing 
+  * eg findings showing
     a causal relationship between a neural component and a cognitive phenomenon,
     without providing a process description of how the outcome is produced
-* long argued that this type of work is 
+* long argued that this type of work is
   insufficient to build mechanistic explanations (Krakauer+ 2017)
 * difficult to infer cognitive function from neural recordings (Poldrack, 2006)
 * insufficiency of uncovering necessary and sufficient neural circuits
@@ -184,7 +184,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
     * levels of physical organization (ie spatio-temporal scale), nor with the
     * levels of explanation of the multilevel framework
     * These are orthogonal (see Fig. 1, bottom)
-  * ie complete explanations can be given at levels of abstraction that 
+  * ie complete explanations can be given at levels of abstraction that
     ignore various details at other levels
   * eg explanations of how LLMs can retrieve facts have been given at the level
     of sub-module operations, without referring to the neurons, layers, and
@@ -194,12 +194,12 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * In practice, abst level chosen not based on mechanistic principles
   but rather arbitrarily (eg based on previous studies),
   without examining their implications
-  * Weak motivations for abstractions may block progress in understanding 
+  * Weak motivations for abstractions may block progress in understanding
   * eg some search at the level of neurons, based on previous empirical findings
     (Hernandez+ 2021)
   * hE relevant features may be encoded in superposition (Elhage+ 2022),
   * ie abstraction level = ‘directions in activation space’
-  * microscopic levels of abstraction may not be computationally feasible 
+  * microscopic levels of abstraction may not be computationally feasible
     in large models (Adolfi+ 2024; Zou+ 2023)
 
 ### 3.1.4 Attempts at choosing better abstractions in Cognitive Neuroscience
@@ -220,7 +220,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
     (Poeppel, 2016)
   * The selection of primitive candidates is motivated by theories of
     cognitive functions that have been formally and empirically validated
-  * choice also constrained by 
+  * choice also constrained by
     the type of operations that can be implemented in the brain
   * The reverse is also true:
     the decomposition into neural components at the implementation level is
@@ -251,7 +251,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * can be misleading when assumptions are not well-tested (Bolukbasi+ 2021),
     since alternative mechanisms may lead to the same empirical observation
 * a bottom-up approach named _mechanistic interpretability_ was introduced
-  * The term _mechanistic interpretability_ may cause confusion, as 
+  * The term _mechanistic interpretability_ may cause confusion, as
     both top-down and bottom-up research study mechanisms
   * ie “without a priori theories” (Olah, 2023)
   * decompose the network into the smallest elements possible,
@@ -268,7 +268,7 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
     what conditions to perturb, which behaviors to analyze as responses, etc
   * heavily relies on the interpretations made by a human observer
 * Automatic interpretability methods are not free of these assumptions either
-  * The neurons-versus-directions example (3.2.1) illustrates 
+  * The neurons-versus-directions example (3.2.1) illustrates
     the assumed levels of abstraction in automatic discovery methods
 * inferences that do not scale up to the capacities and models of interest
   * vast space of research strategies without a priori theories,
@@ -304,20 +304,20 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
     and the algorithmic or functional descriptions of the cognitive capacities
     they implement (Gunaratne+ 2017)
   * bottom-up approaches are not free of assumptions
-    * assumptions are needed to narrow down vast search spaces 
+    * assumptions are needed to narrow down vast search spaces
       that cannot be explored exhaustively
     * The selection of neural parts and processes for investigation is
       necessarily based on such preconceptions
-    * Candidate cognitive operations and representations are also selected 
+    * Candidate cognitive operations and representations are also selected
       based on explicit or implicit assumptions
 * Cognitive Neuroscience has learned this lesson the hard way
-  * radical top-down and bottom-up approaches 
+  * radical top-down and bottom-up approaches
     (Buzsáki, 2020; Krakauer+ 2017; Niv, 2021)
   * many of the promises have been overstated on both sides (Gomez-Marin, 2021)
   * now clear that the simultaneous execution of combined approaches is necess,
     to discover their invariants and reach useful mechanistic explanations
     (Poeppel & Adolfi, 2020)
-  * takes advantage of the 
+  * takes advantage of the
     mutual constraints between implementation and other levels of explanation
     (Fig 1, right) to arrive at consistent mechanistic theories
   * to reduce the impact of incorrect assumptions and theories,
@@ -330,12 +330,12 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * a conceptual framework for Inner Interpretabil, and concrete method strategies
 * Our running example will be factual recall, a frequently studied topic
   (Hernandez+ 2023; Meng+ 2022; Geva+ 2023; Chughtai+ 2023; Yu+ 2023)
-* how the strategies we propose can be applied to study the inner mechanisms 
+* how the strategies we propose can be applied to study the inner mechanisms
   of language transformers that implement the capacity to recall facts
 
 ## 4.1 Building multilevel mechanistic explanations
 
-* multilevel conceptual framework (Marr & Poggio, 1976, viz.) for better
+* multilevel conceptual framework (Marr & Poggio, 1976) for better
   analyzing and comparing the performance of machine learning models
   (Hamrick & Mohamed, 2020)
 * we show that a multilevel analysis of capacities also provides a useful
@@ -344,135 +344,164 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
   * ie each level employs a specialized terminology and provides a different
     angle of analysis (see appendix C for a discussion on their separability)
   * A productive research program in Inner Interpretability makes use of
-    mutual constraints across the levels
-    to arrive at a complete mechanistic explanation
-* Next, we explain how to 
-  * locate each level of explanats in inner interp projs, and how to 
+    mutual constraints across the levels to arrive at a complete mech explan
+* Next, we explain how to
+  * locate each level of explanations in inner interp projs, and how to
   * use mutual constraints between levels to converge on useful mech explanats
 
 ### 4.1.1 Computational Problems
 
-* define and characterize the phenomena to be explained (Craver, 2006). 
-* In the framework of multilevel explanation (see Fig. 1), 
+* define and characterize the phenomena to be explained (Craver, 2006)
+* In the framework of multilevel explanation (see Fig. 1),
   a systematic behavior of interest (eg factual recall) is selected and
-  described at the computational level (Marr & Poggio, 1976). 
-  * A computational description gives a functional specification of the capacity
-    underlying the observed behavior (ie, what the system is doing). Here, 
-  * the capacity can be characterized as an information-processing task where
-    the system maps inputs to outputs.
-  * also formalizes the input and output domains, and 
-  * may specify additional properties or parameters of the mapping 
+  described at the computational level (Marr & Poggio, 1976)
+  * A computational description gives
+* a functional specification of the capacity underlying the observed behavior
+   (ie, what the system is doing)
+  * as an information-processing task where the system maps inputs to outputs
+  * also formalizes the input and output domains, and
+  * may specify additional properties or parameters of the mapping
     (Shagrir & Bechtel, 2017)
-
-* The difference between observed behavior and underlying capacity is important.
-  * It is intuitive to 
+* The difference between observed behavior and underlying capacity is important
+  * It is intuitive to
     observe some complex-looking model behavior (eg the classification of images
-    of different animals using an abstract category such as ‘animal’) and 
+    of different animals using an abstract category such as ‘animal’) and
     infer an interesting capacity of the model (eg the ability to build rich
     representations that abstract away from particular animals such as cats or
-    dogs). However, 
+    dogs)
   * hE the same behavior can be the consequence of diff underlying capacities
-  * AI models can exploit ‘shortcuts’ 
+  * AI models can exploit ‘shortcuts’
     ~> often some of the true underlying capacities turn out to be uninteresting
-  * eg1 cats and dogs can be distinguished from inanimate objects by 
+  * eg1 cats and dogs can be distinguished from inanimate objects by
     * building abstract representations, but this may also be achieved by
-    * exploiting contextual cues given by confounds in training datasets.
+    * exploiting contextual cues given by confounds in training datasets
   * eg2 Mitchell, 2021; Mitchell & Krakauer, 2023; Bowers+ 2022)
-
-* eg3 factual recall, a 
+* eg3 factual recall, a
   * capacity intuitively described as the recall of truthful knowledge about
-    entities in the world. For instance, a fact might be 
-    * eg ‘Paris is the capital of France’, and the 
-    * retrieval of ‘Paris’ in response to the prompt ‘The capital of France is
-      [—]’ is an example of factual recall behavior of the model. 
-    * This intuitive verbal definition is insufficient to carry out a scientific
-      analysis of the mechanisms that enable its emergence in a LLM. To be 
-  * more precise, we can define factual recall as the capacity to 
+    entities in the world
+    * eg fact: ‘Paris is the capital of France’, and the
+    * retrieval of ‘Paris’ in response to the
+      prompt ‘The capital of France is [—]’ is an example of factual recall
+    * This intuitive verbal definition is insufficient to carry out an analysis
+  * more precise, we can define factual recall as the capacity to
     recall an attribute (eg Paris) when prompted with a subject (eg France) and
-    a relationship (eg capital), from a particular knowledge domain (eg
-    political geography). A 
-  * formal definition of the capacity could be constructed as follows 
+    a relationship (eg capital), from a particular knowledge domain (eg pol geo)
+  * formal definition of the capacity could be constructed as follows
     (to be refined iteratively)
-    * Definition 4.1 (Facts and fact domains).  
-    * A fact is a 3-tuple F=(S,R,A)∈𝒟 , where S is a subject, R is a relation, A
-      is an attribute, and 𝒟={F1,F2,…,Fn} represents a fact domain.
-      Incompleteness of a fact tuple is denoted with ⊥ in the corresponding
-      component.
-    * Definition 4.2 (Factual recall).  
-      * Computational problem: 𝒟-FactualRecall 
+    * Definition 4.1 (Facts and fact domains)
+    * A fact is a 3-tuple F=(S,R,A)∈𝒟 , where
+      S is a subject, R is a relation, A is an attribute, and
+      𝒟={F1,F2,…,Fn} represents a fact domain
+    * Incompleteness of a fact tuple is denoted with ⊥ in the correspondn compon
+    * Definition 4.2 (Factual recall)
+      * Computational problem: 𝒟-FactualRecall
       * Input: An incomplete fact tuple (Def. 4.1), FI=(S,R,⊥) corresponding to
-        a complete fact F=(S,R,A)∈𝒟, where 𝒟 is a constant fact domain.  
-      * Output: A completion FC of FI such that FC∈𝒟.
-
-* A computational level explanation should also specify 
-  why the behavior occurs in its specific context (Shagrir & Bechtel, 2017, )
-  * resource-rational analysis: Lieder & Griffiths 2020). That is, it should
+        a complete fact F=(S,R,A)∈𝒟, where 𝒟 is a constant fact domain
+      * Output: A completion FC of FI such that FC∈𝒟
+* A computational level explanation should also specify
+  why the behavior occurs in its specific context (Shagrir & Bechtel, 2017)
+  * resource-rational analysis: Lieder & Griffiths (2020)
   * ie how environmental properties constrain and shape the function of the sys
   * fact recall: a context where the model is expected to deliver truthful info
-    (eg a chatbot interacting with users) encourages the emergence of factual recall.
-
-* Computational-level descriptions (see Fig. 1, top) can be 
-  tested both formally and empirically. Descriptions at this level take the form
-  of system capacities as computational problems (eg Def. 4.2). But, 
+    (eg a chatbot interacting with users) encourages the emergence of fact rec
+* Computational-level descriptions can be tested both formally and empirically
+  (see Fig. 1, top)
   * not all computational problems that can be written down describe capacities
-    that are possible in practice (eg they are uncomputable or intractable;
-    Wareham, 1998; or fall outside the expressive power of the AI architecture;
-    Strobl+ 2023)
-  * Overlooking this can lead to explanations that are inconsistent between
-    levels. For instance, one could inadvertently propose a computational-level
-  * eg capacity outside the class of problems that the model architecture can
-    solve (Strobl, 2023; Strobl+ 2023, viz.), yielding 
-    inconsistency between computational and implementation levels. Indeed, the
-    choice of the computational-level description can be guided by examining the
-    functions that can be yielded by implementational properties of the model,
-    such as its architectural design, optimization strategy, or initialization
+    that are possible in practice: they may
+    * be uncomputable or intractable (Wareham, 1998)
+    * fall outside the expressive power of the AI architecture (Strobl+ 2023)
+  * Overlooking this can lead to explanations that are
+    inconsistent between levels
+  * eg capacity that the model architecture cannot solve
+    (Strobl, 2023; Strobl+ 2023)
+    ~> inconsistency between computational and implementation levels. Indeed,
+  * examining the functions that can be yielded by implementational properties,
+    eg architectural design, optimization strategy, or initialization
 * proposals at the computational level can be formally tested to determine if
-  they are possible in the real world (Garey & Johnson, 1979; Downey & Fellows,
-  2013; Wareham, 1998)
-  * eg using the formal tools of theoretical computer science;), 
-    under relevant constraints such as the model architecture.
-
-Empirically, researchers can study the behavior of interest to characterize the
-reliability and flexibility of the underlying capacity, and to determine any
-relevant restrictions. Behaviors of foundation models, for instance, cannot be
-taken for granted, even for simple problems (Bommasani+ 2021). 
+  they are possible in the real world
+  (Garey & Johnson, 1979; Downey & Fellows, 2013; Wareham, 1998)
+  * eg using the formal tools of theoretical computer science
+    under relevant constraints such as the model architecture
+  * eg Behaviors of foundation models cannot be taken for granted,
+    even for simple problems (Bommasani+ 2021)
 * Established benchmarks, often named after capacities (“NLU”, “commonsense rea)
   do not always test these fully and might not address questions of interest
-  (Mitchell & Krakauer, 2023, viz.).
+  (Mitchell & Krakauer, 2023)
 * Customized benchmark datasets are needed to properly test computational-level
-  proposals (Moskvichev+ 2023, eg )
+  proposals (Moskvichev+ 2023)
 
 ### 4.1.2 Algorithmic descriptions
 
-* Multilevel explanations contain a description of the 
-  algorithms and data structures that implement the computational theory 
-  (Marr & Poggio, 1976). At this level, 
-  * a sequence of human-understandable steps that make the capacity possible is
-  * can also be provided in the form of causal models (Geiger+ 2023).
-  * cannot be ascertained from the study of the capacity alone because 
+* Multilevel explanations contain a description of the
+  algorithms and data structures that implement the computational theory
+  (Marr & Poggio, 1976)
+  * a sequence of human-understandable steps that make the capacity possible
+  * can also be provided in the form of causal models (Geiger+ 2023)
+  * cannot be ascertained from the study of the capacity alone because
     a single capacity can be realized by different algorithms (Zhong+ 2023)
-
 * eg The Attribute Extraction procedure (Algorithm 1) is a candidate algorithm
-  for the computational problem 𝒟-FactualRecall (Def. 4.2), 
-  * inspired by Chughtai+ (2023). 
-    It consists of a series of steps that extract attributes related to the
-    subject and relationship entities included in a factual recall prompt
-  * outputs the attribute that is highly associated to both the subject and
-    relationship. The algorithm 
-  * starts from an incomplete fact tuple containing input representations,
-    subject S and relation R. 
-  * The AttributeBoost subroutine takes as input an element of the incomplete
-    tuple, and 
+  for the computational problem 𝒟-FactualRecall (Def. 4.2),
+  * inspired by Chughtai+ (2023)
+  * a series of steps that extract attributes related to
+    the subject and relationship entities included in a factual recall prompt
+  * outputs the attribute that is
+    highly associated to both the subject and relationship
+  * starts from an incomplete fact tuple containing
+    input representations, subject S and relation R
+  * The AttributeBoost subroutine
+    takes as input an element of the incomplete tuple, and
     outputs a vector whose components correspond to a pre-defined vocabulary,
     where the entries associated with attributes of the input are numerically
-    boosted. 
-  * The AttributeCombine step combines the boosted attribute vectors.
-  * AttributeMax then outputs the maximum-value attribute of the combined
-    vectors. 
+    boosted
+  * The AttributeCombine step combines the boosted attribute vectors
+  * AttributeMax then outputs the maximum-value attribute of the combined vecs
 
 ### 4.1.3 Primitive representations and operations
 
+* primitive operations and representations (Marr & Poggio, 1976; Poeppel, 2016).
+  * Primitives must be grounded theoretically, supported by abundant empirical
+    evidence, and be realizable at the implementation level.
+* should not be confused
+  * Primitives, which can emerge through training (ie, post hoc), should not be
+  * the basic components of model architectures that were programmed
+    (eg single neurons, activation functions). It is possible that
+  * certain post-hoc primitives can emerge consistently in distinct models as a
+    result of similar inductive biases given, for example,
+    * eg by architectures, training datasets, or learning rules.
+* eg factual recall example,
+  a primitive candidate for AttributeBoost is a key-value memory pair system
+  (see Fig. 2). Generally, these systems are comprised of
+  * a set of paired vectors called key and value, where
+  * the key of a pair detects a pattern in the input (eg subject, relation, or
+    their combination) and
+  * the value outputs associated information (eg attributes).
+  * Key-value systems emerge in transformer models
+    across domains, models, tasks, and sub-modules
+    (Geva+ 2021; Meng+ 2022; Vilas+ 2023). Moreover, their
+  * the existence of k-v syss is also theoretically motivated (Sukhbaatar+ 2019)
+
 ### 4.1.4 Implementation
+
+* For the implementation level, the network must be decomposed at a certain
+  level of abstraction. These choices
+* decomp level need not match those of the architecture design before training
+    (Pylyshyn, 1978). The
+* decomposition can be guided by the proposals at higher levels of explanation
+  including the list of primitives.
+* Exploratory work and the use of localization heuristics can also be used as
+  * model parts that have a causal effect on the output 
+    may help constrain the possible primitive operations, by examining the
+    computations that can be implemented by these components (Bechtel, 2007).
+* eg steps
+  * concept localization efforts can be used to determine 
+    where relevant information emerges, and subsequently 
+  * the function responsible for this emergence can be explored. 
+  * Upper levels can then be revised to accommodate these empirical discoveries.  
+* eg factual recall: key-value memory pair systems can 
+  both theoretically and practically be implemented by MLP or self-attention
+  (Dar+ 2023; Geva+ 2021; Vilas+ 2023). Therefore, 
+  * these sub-modules are suitable candidates to describe the implementation of
+    key-value system primitives (see Fig. 2).
 
 ## 4.2 Building hypotheses and conducting severe tests
 
@@ -492,7 +521,7 @@ In addition to exploring these controlled experimental conditions, mechanisms sh
 
 Multilevel explanations are often expected to generalize across conditions. Some of these conditions are explicit in the computational description. For instance, mechanisms are expected to remain invariant across input subdomains. In the factual recall case, the capacity could in principle be investigated separately for various fact subdomains (eg geography, politics, literature). However, the focus is to be kept on discovering the invariants, since these capacities are hypothesized to be manifestations of a more general capability of the system.
 
-Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong+ 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009, viz.).
+Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong+ 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009).
 
 ## 4.5 Refining mechanistic proposals and conceptual frameworks
 
