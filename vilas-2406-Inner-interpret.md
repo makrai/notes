@@ -489,47 +489,108 @@ ICML 2024 arXiv:2406.01352 [cs.AI]
 * decomposition can be guided by the proposals at higher levels of explanation
   including the list of primitives.
 * Exploratory work and the use of localization heuristics can also be used as
-  * model parts that have a causal effect on the output 
+  * model parts that have a causal effect on the output
     may help constrain the possible primitive operations, by examining the
     computations that can be implemented by these components (Bechtel, 2007).
 * eg steps
-  * concept localization efforts can be used to determine 
-    where relevant information emerges, and subsequently 
-  * the function responsible for this emergence can be explored. 
-  * Upper levels can then be revised to accommodate these empirical discoveries.  
-* eg factual recall: key-value memory pair systems can 
+  * concept localization efforts can be used to determine
+    where relevant information emerges, and subsequently
+  * the function responsible for this emergence can be explored.
+  * Upper levels can then be revised to accommodate these empirical discoveries.
+* eg factual recall: key-value memory pair systems can
   both theoretically and practically be implemented by MLP or self-attention
-  (Dar+ 2023; Geva+ 2021; Vilas+ 2023). Therefore, 
+  (Dar+ 2023; Geva+ 2021; Vilas+ 2023). Therefore,
   * these sub-modules are suitable candidates to describe the implementation of
     key-value system primitives (see Fig. 2).
 
 ## 4.2 Building hypotheses and conducting severe tests
 
-Previous work has already emphasized the need for rigorous hypothesis-testing procedures in interpretability research (Leavitt & Morcos, 2020; Räuker+ 2023). While an increasing number of studies are adopting these practices, there is ample room for improving how hypotheses are derived and empirically tested when evaluating mechanistic proposals. To begin with, candidate hypotheses should be tightly linked to mechanistic conjectures. Continuing with the factual recall example, one possible hypothesis could be: “extraction of subject attributes is conducted in subject tokens via key-value memory pair systems implemented by mid-layer MLP modules”. This only tackles one element of the mechanism but in a realistic experiment, hypotheses should be made about all components of the proposal.
+* need for rigorous hypothesis-testing procedures in interpretability research
+  (Leavitt & Morcos, 2020; Räuker+ 2023).
+  * an increasing number of studies are adopting these practices, there is 
+  * hE room for improving how hypotheses are derived and empirically tested 
+    when evaluating mechanistic proposals. To begin with, 
+  * candidate hypotheses should be tightly linked to mechanistic conjectures.
+  * eg factual recall, hypothesis could be: 
+    “extraction of subject attributes is conducted in subject tokens via
+    key-value memory pair systems implemented by mid-layer MLP modules”. 
+  * This only tackles one element of the mechanism but in a realistic
+  * experiment, hypotheses should be made about all components of the proposal.
 
-Concrete and falsifiable empirical predictions are derived from mechanistic hypotheses. In the factual recall example, the following empirical predictions could be made: “one or more vectors in the first MLP parameter matrix will encode values that highly activate with subject tokens. The corresponding vectors of the second MLP matrix will produce distributional updates that promote attributes related to the subject.” Empirical predictions should differ from those of a reasonable baseline condition. For instance, they should minimally differ from those made about untrained models. Similarly, it is important to assess whether any other plausible mechanism could produce the same empirical predictions and to compare candidates. Competing mechanistic proposals should have true potential for explaining the capacity (Wilson & Collins, 2019; see eg Zhong+ 2023).
+* Concrete and falsifiable empirical predictions are derived from mech hypoths
+  * eg factual recall, the following empirical predictions could be made: 
+    “one or more vectors in the first MLP parameter matrix will encode values
+    that highly activate with subject tokens. 
+    The corresponding vectors of the second MLP matrix will produce
+    distributional updates that promote attributes related to the subject.”
+  * predictions should differ from those of a reasonable baseline condition. For
+    * eg from those made about untrained models. Similarly, it is 
+  * important to assess whether any 
+    other plausible mechanism could produce the same empirical predictions and
+  * Competing mechanistic proposals should have true potential for explaining
+    (Wilson & Collins, 2019; see eg Zhong+ 2023)
 
-Hypotheses can be evaluated using severe tests (Mayo, 2018), which have been recently introduced to the field of Cognitive Neuroscience to better evaluate how empirical practices and findings contribute to the assessment of models of human cognition (Aktunç, 2014; Bowers+ 2023). Concretely, empirical observations and the methods used to evaluate them should have a high probability of falsifying a mechanistic proposal if it is incorrect. Severe tests can be extended to the field of AI (Bowers+ 2023). Inner interpretability researchers should ask themselves: if the hypothesized mechanism is absent, how likely is the method to reveal its absence? Severe tests require work examining the adequacy of the methods themselves, for instance, by exploring whether they can falsify mechanistic hypotheses about a system whose design principles are known.
+* Hypotheses can be evaluated using severe tests (Mayo, 2018) of cog neurosci
+  * introduced to cog neurosci to better evaluate how empirical practices and
+    findings contribute to the assessment of models of human cognition 
+    (Aktunç, 2014; Bowers+ 2023). Concretely, 
+  * empirical observations and the methods used to evaluate them 
+    should have a high probability of falsifying a mechanistic proposal if it is
+    incorrect.
+  * can be extended to the field of AI (Bowers+ 2023). Inner interpretability
+    researchers should ask themselves: if the hypothesized mechanism is absent,
+  * examining eg whether they can falsify mechanistic hypotheses 
+    about a system whose design principles are known
 
 ## 4.3 Designing experiments
 
-Insights about the adequacy of mechanistic proposals can be gained by investigating input conditions that modulate the behavior of the model (Craver, 2006). Certain environmental conditions can precipitate the occurrence of a behavior, inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or modulate it. Experiments can mimic these conditions and evaluate whether hypothesized mechanisms effectively account for the modulation of the model’s capabilities. Failure to provide adequate explanations and predictions suggests missing or erroneous elements in mechanistic proposals. As an example, models may fail to retrieve a fact because it was not available in the training set and thus not learned, or because the prompt was constructed in a way that led to failures in outputting the information (Jiang+ 2020). Presumably, the mechanisms behind these failures are different, and mechanistic proposals should be able to differentiate them.
+* input conditions that modulate the behavior of the model (Craver, 2006).
+  * Certain environmental conditions can precipitate [kirobbant] a behavior,
+    inhibit it (Hardcastle & Hardcastle, 2015, eg failure modes, see), or
+    modulate it. 
+  * Experiments can mimic these conditions and evaluate 
+    whether hypothesized mechanisms effectively account for the modulation of
+* Failure to provide adequate explanations and predictions 
+  suggests missing or erroneous elements in mechanistic proposals. As an
+  * eg LLM may fail to retrieve a fact because 
+    it was not available in the training set and thus not learned, or because
+    the prompt was constructed in a way that led to failures (Jiang+ 2020)
+    * the mechanisms behind these failures are different, and 
+      mechanistic proposals should be able to differentiate them.
 
-In addition to exploring these controlled experimental conditions, mechanisms should also be able to explain behavior under naturalistic conditions. For example, during model deployment, the way users construct prompts to extract factual information is more variable than those of controlled experiments. To be useful for the broader goals of AI, studies should ideally demonstrate that they can explain the manifestation of the capacity in these naturalistic settings.
+* explain behavior under naturalistic conditions. For example, 
+  * during deployment prompts are more variable than those of controlled exper.
+  * explain the manifestation of the capacity in these naturalistic settings.
 
 ## 4.4 Testing invariances
 
-Multilevel explanations are often expected to generalize across conditions. Some of these conditions are explicit in the computational description. For instance, mechanisms are expected to remain invariant across input subdomains. In the factual recall case, the capacity could in principle be investigated separately for various fact subdomains (eg geography, politics, literature). However, the focus is to be kept on discovering the invariants, since these capacities are hypothesized to be manifestations of a more general capability of the system.
-
-Other invariant conditions are left implicit in the computational explanation. For example, which kind of models are expected to implement the capacity is often left unsaid. Researchers may want to generalize their claims to narrower or broader classes of models (eg GPT-3, Large Language Models, Transformers). Typically, mechanisms invariant to initialization and hyperparameter values are sought (Zhong+ 2023, these often affect the inner workings of models;). Similarly, researchers look for mechanisms that remain valid when the models are scaled up. Whether mechanistic proposals can scale to describe larger models accurately can be supported or challenged by formal analyses (Arora & Barak, 2009).
+* Some of the conditions are explicit in the computational description. For
+  * eg input subdomains.
+  * factual recall: fact subdomains (eg geography, politics, literature).
+  * nL the focus is to be kept on discovering the invariants, since these
+    capacities are hypothesized to be manifestations of 
+    a more general capability of the system.
+* Other invariant conditions are left implicit in the computational explanation.
+  * eg which kind of models are expected to implement the capacity is often left
+  * narrower or broader classes of models (eg GPT-3, LLMs, Transformers).
+  * invar to initialization and hyperparameter values (Zhong+ 2023)
+    * these often affect the inner workings of models
+  * invar when scaled up. Whether mechanistic proposals can scale to describe
+    * formal analyses (Arora & Barak, 2009).
 
 ## 4.5 Refining mechanistic proposals and conceptual frameworks
 
-Mechanistic proposals are to be continuously improved with new theoretical and empirical findings. When a change to one of the levels of explanation is made, all other levels need to be iteratively revised by imposing mutual constraints. Importantly, mechanistic proposals do not have to be complete to be tested or to be useful more generally. Mechanistic sketches (ie explanations that contain gaps), can point to productive avenues for research (Bechtel, 2007; Craver, 2006), within and across research projects, as long as their role in more comprehensive explanations is on the horizon. Indeed, mechanistic proposals of factual recall in the Inner Interpretability literature have been increasingly refined and filled in, evidencing a productive line of work.
+* When a change to one of the levels of explanation is made, 
+  all other levels need to be iteratively revised 
+  by imposing mutual constraints.
+* mechanistic proposals do not have to be complete to be tested or to be useful
+* Mechanistic sketches (ie explanations that contain gaps), can point to
+  productive avenues for research (Bechtel, 2007; Craver, 2006), within and
+  * their role in more comprehensive explanations is on the horizon. Indeed,
+    mechanistic proposals of factual recall in the Inner Interpretability
+    literature have been increasingly refined and filled in, evidencing a
+    productive line of work.
 
-Moreover, it is essential to continuously revisit the utility of the adapted conceptual framework and methodological strategies for guiding the development of mechanistic explanations. Newer reappraisals of the multilevel framework, and how it is adapted to Inner Interpretability research, may lead to the formulation of better mechanistic explanations. For example, it has recently been suggested that separate levels should be added to the multilevel framework to describe how intelligent systems learn, and how such learning is the product of evolution (Poggio, 2012). However, adapting these levels to inner interpretability research entails challenges, since the learning constraints/goals and the conceptualization of evolution processes in biological systems cannot be easily extrapolated to that of artificial systems. Future work is needed to conceptualize this adaptation.
-
-
-
+Moreover, it is essential to continuously revisit the utility of the adapted conceptual framework and methodological strategies for guiding the development of mechanistic explanations. Newer reappraisals of the multilevel framework, and how it is adapted to Inner Interpretability research, may lead to the formulation of better mechanistic explanations. For example, it has recently been suggested that separate levels should be added to the multilevel framework to describe how intelligent systems learn, and how such learning is the product of evolution (Poggio, 2012). However, adapting these levels to inner interpretability research entails challenges, since the learning constraints/goals and the conceptualization of evolution processes in biological systems cannot be easily extrapolated to that of artificial systems. Future work is needed to conceptualize this adaptation.  
 
 # 5 how to better integrate past and future studies and address critiques
